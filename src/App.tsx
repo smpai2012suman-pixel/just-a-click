@@ -9,6 +9,7 @@ import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { AudioProvider } from './context/AudioContext';
 import { CinematicIntro } from './components/CinematicIntro';
+import { DslrCameraCursor } from './components/DslrCameraCursor';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -47,6 +48,7 @@ export default function App() {
       <LanguageProvider>
         <AudioProvider>
           <BrowserRouter>
+            <DslrCameraCursor />
             <CinematicIntro isOpen={introOpen} onEnter={handleEnterWebsite} />
 
             <Layout onReplayIntro={handleReplayIntro}>

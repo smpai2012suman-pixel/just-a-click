@@ -97,6 +97,7 @@ export function CinematicFilmsShowcase({
               <div className="absolute inset-0 flex items-center justify-center">
                 <button
                   type="button"
+                  data-dslr-cta="true"
                   onClick={() => setActiveFilm(featuredFilm)}
                   aria-label={`Play visual reel preview for ${t(featuredFilm.title)}`}
                   className="flex h-20 w-20 items-center justify-center rounded-full border border-[#D6B77A] bg-[#090909]/65 text-[#D6B77A] backdrop-blur-sm transition-all duration-200 hover:scale-105 hover:bg-[#D6B77A] hover:text-[#090909]"
@@ -149,6 +150,7 @@ export function CinematicFilmsShowcase({
                 />
                 <button
                   type="button"
+                  data-dslr-cta="true"
                   onClick={() => setActiveFilm(film)}
                   aria-label={`Play visual preview for ${t(film.title)}`}
                   className="absolute inset-0 flex items-center justify-center"

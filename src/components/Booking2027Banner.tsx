@@ -64,6 +64,7 @@ export function Booking2027Banner() {
               href={buildWhatsAppUrl(WHATSAPP_MESSAGES.booking2027)}
               target="_blank"
               rel="noopener noreferrer"
+              data-dslr-cta="true"
               className="inline-flex items-center justify-center gap-3 bg-[#D6B77A] px-9 py-4 text-xs font-semibold tracking-[0.2em] text-[#090909] uppercase transition-all duration-200 hover:bg-[#E6CB96] min-h-[52px] whitespace-nowrap"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />

@@ -184,6 +184,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
             >
               <button
                 type="button"
+                data-dslr-cta="true"
                 onClick={handleEnterClick}
                 className="group inline-flex items-center gap-3 border border-[#D6B77A] bg-[#D6B77A] px-8 py-4 text-xs font-semibold tracking-[0.22em] text-[#090909] uppercase transition-all duration-200 hover:bg-[#E6CB96] hover:border-[#E6CB96] min-h-[48px] whitespace-nowrap"
               >

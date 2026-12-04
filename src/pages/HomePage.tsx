@@ -128,6 +128,7 @@ export function HomePage() {
                 href={buildWhatsAppUrl(WHATSAPP_MESSAGES.booking2027)}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-dslr-cta="true"
                 className="inline-flex items-center justify-center gap-2.5 bg-[#D6B77A] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-[#090909] uppercase hover:bg-[#E6CB96] transition-colors min-h-[50px] whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -136,6 +137,7 @@ export function HomePage() {
 
               <Link
                 to="/portfolio"
+                data-dslr-cta="true"
                 className="group inline-flex items-center justify-center gap-2.5 border border-[#F8F5EF]/40 bg-[#090909]/45 px-8 py-4 text-xs font-medium tracking-[0.18em] text-[#F8F5EF] uppercase backdrop-blur-sm hover:border-[#D6B77A] hover:text-[#D6B77A] transition-colors min-h-[50px] whitespace-nowrap"
               >
                 <span>{t(UI_COPY.exploreWorkCta)}</span>
