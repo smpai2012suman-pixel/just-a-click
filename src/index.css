@@ -368,3 +368,153 @@ html.dslr-cursor-active textarea {
   animation: dslrSparklesBurst 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ==========================================================================
+   Cinematic 3D Luxury Double-Door Entrance Transition
+   ========================================================================== */
+
+.luxury-door-perspective {
+  perspective: 1850px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+}
+
+.luxury-door-leaf {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 2.15s cubic-bezier(0.24, 0.68, 0.16, 1),
+    opacity 0.55s ease 1.65s;
+}
+
+.luxury-door-left {
+  transform-origin: left center;
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+  background:
+    radial-gradient(ellipse at 100% 18%, rgba(214, 183, 122, 0.14), transparent 55%),
+    linear-gradient(108deg, #161513 0%, #0d0d0d 46%, #070707 96%, #14120e 100%);
+  box-shadow: inset -12px 0 32px rgba(0, 0, 0, 0.82);
+}
+
+.luxury-door-right {
+  transform-origin: right center;
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+  background:
+    radial-gradient(ellipse at 0% 18%, rgba(214, 183, 122, 0.14), transparent 55%),
+    linear-gradient(252deg, #161513 0%, #0d0d0d 46%, #070707 96%, #14120e 100%);
+  box-shadow: inset 12px 0 32px rgba(0, 0, 0, 0.82);
+}
+
+/* Desktop & Tablet: True 3D opposite-direction double-door swing from center */
+.luxury-door-stage.is-opening .luxury-door-left {
+  transform: rotateY(104deg) translate3d(0, 0, 0);
+  opacity: 0;
+}
+
+.luxury-door-stage.is-opening .luxury-door-right {
+  transform: rotateY(-104deg) translate3d(0, 0, 0);
+  opacity: 0;
+}
+
+/* Mobile: Simplified silky-smooth two-panel luxury opening without clipping */
+@media (max-width: 639px) {
+  .luxury-door-perspective {
+    perspective: 1100px;
+  }
+
+  .luxury-door-leaf {
+    transition:
+      transform 1.95s cubic-bezier(0.24, 0.72, 0.18, 1),
+      opacity 0.45s ease 1.5s;
+  }
+
+  .luxury-door-stage.is-opening .luxury-door-left {
+    transform: translate3d(-102%, 0, 0) rotateY(22deg);
+    opacity: 0;
+  }
+
+  .luxury-door-stage.is-opening .luxury-door-right {
+    transform: translate3d(102%, 0, 0) rotateY(-22deg);
+    opacity: 0;
+  }
+}
+
+/* Dynamic Golden Light Leaking Through the Center Gap as Doors Part */
+@keyframes doorGoldenLightLeak {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.06);
+  }
+  24% {
+    opacity: 0.92;
+    transform: translateX(-50%) scaleX(0.38);
+  }
+  65% {
+    opacity: 0.58;
+    transform: translateX(-50%) scaleX(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(2.1);
+  }
+}
+
+.luxury-door-light-leak {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 228, 0.82) 0%,
+    rgba(214, 183, 122, 0.52) 28%,
+    rgba(214, 183, 122, 0.14) 58%,
+    transparent 80%
+  );
+  animation: doorGoldenLightLeak 2.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle metallic brushed gold handle finish */
+.luxury-door-handle {
+  background: linear-gradient(
+    90deg,
+    #8d7240 0%,
+    #e8d09c 32%,
+    #fff4d6 50%,
+    #c6a462 72%,
+    #6e572f 100%
+  );
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 250, 232, 0.7);
+}
+
+/* Smooth fade-in veil over the real homepage as doors swing open */
+.luxury-door-backdrop-veil {
+  opacity: 0.58;
+  transition: opacity 1.85s cubic-bezier(0.22, 0.68, 0.2, 1) 0.15s;
+}
+
+.luxury-door-stage.is-opening .luxury-door-backdrop-veil {
+  opacity: 0;
+}
+
+/* Reduced-Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  .luxury-door-leaf {
+    transition: opacity 0.45s ease !important;
+  }
+
+  .luxury-door-stage.is-opening .luxury-door-left,
+  .luxury-door-stage.is-opening .luxury-door-right {
+    transform: none !important;
+    opacity: 0;
+  }
+
+  .luxury-door-light-leak {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .luxury-door-backdrop-veil {
+    transition: opacity 0.45s ease !important;
+  }
+}
+
+

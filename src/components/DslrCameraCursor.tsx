@@ -233,8 +233,11 @@ export function DslrCameraCursor() {
       }
 
       const target = e.target instanceof Element ? e.target : null;
-      // Avoid distracting shutter noise when typing inside text fields
-      if (target?.closest(TEXT_INPUT_SELECTOR)) {
+      // Avoid distracting shutter noise when typing inside text fields or triggering the double-door entrance
+      if (
+        target?.closest(TEXT_INPUT_SELECTOR) ||
+        target?.closest('[data-dslr-skip-shutter="true"]')
+      ) {
         return;
       }
 

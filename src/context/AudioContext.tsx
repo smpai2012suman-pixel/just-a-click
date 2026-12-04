@@ -19,11 +19,15 @@ interface AudioContextValue {
   speechSupported: boolean;
   transcriptOpen: boolean;
   setTranscriptOpen: (open: boolean) => void;
-  playWelcomeVoice: (overrideLang?: Language) => void;
+  playWelcomeVoice: (overrideLang?: Language, options?: { skipChime?: boolean }) => void;
   stopWelcomeVoice: () => void;
-  playOnceOnEnter: (overrideLang?: Language) => void;
+  playOnceOnEnter: (
+    overrideLang?: Language,
+    options?: { skipChime?: boolean; force?: boolean }
+  ) => void;
 }
 
+const SOUND_SESSION_KEY = 'jac_sound_enabled';
 const VoiceAudioContext = createContext<AudioContextValue | undefined>(undefined);
 
 function playSoftOpeningChime() {
@@ -103,7 +107,14 @@ function selectBestVoice(
 }
 
 export function AudioProvider({ children }: { children: React.ReactNode }) {
-  const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
+  const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => {
+    try {
+      const saved = window.sessionStorage.getItem(SOUND_SESSION_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
   const [voiceLang, setVoiceLang] = useState<Language>('en');
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [hasPlayedWelcome, setHasPlayedWelcome] = useState<boolean>(false);
@@ -111,6 +122,14 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const speechSupported =
     typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(SOUND_SESSION_KEY, String(soundEnabled));
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, [soundEnabled]);
 
   useEffect(() => {
     if (!speechSupported) return;
@@ -156,12 +175,14 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   }, [stopWelcomeVoice]);
 
   const playWelcomeVoice = useCallback(
-    (overrideLang?: Language) => {
+    (overrideLang?: Language, options?: { skipChime?: boolean }) => {
       const chosenLang = overrideLang ?? voiceLang;
       setHasPlayedWelcome(true);
       setSoundEnabledState(true);
 
-      playSoftOpeningChime();
+      if (!options?.skipChime) {
+        playSoftOpeningChime();
+      }
 
       if (!speechSupported) {
         setTranscriptOpen(true);
@@ -205,10 +226,13 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   );
 
   const playOnceOnEnter = useCallback(
-    (overrideLang?: Language) => {
+    (
+      overrideLang?: Language,
+      options?: { skipChime?: boolean; force?: boolean }
+    ) => {
       if (!soundEnabled) return;
-      if (hasPlayedWelcome) return;
-      playWelcomeVoice(overrideLang);
+      if (hasPlayedWelcome && !options?.force) return;
+      playWelcomeVoice(overrideLang, { skipChime: options?.skipChime });
     },
     [hasPlayedWelcome, playWelcomeVoice, soundEnabled]
   );
