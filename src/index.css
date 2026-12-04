@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090909;
+  --color-charcoal: #171717;
+  --color-gold: #D6B77A;
+  --color-gold-light: #E6CB96;
+  --color-ivory: #F8F5EF;
+  --color-ivory-muted: #B9B2A5;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-bengali: "Noto Sans Bengali", "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #F8F5EF;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  html[lang="bn"] body {
+    font-family: var(--font-bengali);
+  }
+
+  body {
+    background-color: #090909;
+    color: #F8F5EF;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-family: var(--font-bengali);
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D6B77A;
+    outline-offset: 2px;
+  }
+}
+
+/* Cinematic slow zoom animation for hero and full-bleed wedding imagery */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes goldLightSweep {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(-8%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate3d(8%, 2%, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate3d(-8%, 0, 0) scale(1);
+  }
+}
+
+@keyframes hairlineReveal {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-gold-ambient {
+  animation: goldLightSweep 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hairline {
+  animation: hairlineReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-gold-ambient,
+  .animate-hairline {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
