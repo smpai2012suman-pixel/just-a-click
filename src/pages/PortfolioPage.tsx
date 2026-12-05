@@ -15,11 +15,11 @@ export function PortfolioPage() {
         heading={t(UI_COPY.portfolioHeading)}
         subtitle={
           lang === 'bn'
-            ? 'বাঙালি বিবাহ, ঐতিহ্যবাহী আচার, ব্রাইডাল পোর্ট্রেট, প্রি-ওয়েডিং, হলুদ-মেহেন্দি, রিসেপশন এবং ক্যান্ডিড মুহূর্তের কিউরেটেড স্যাম্পল গ্যালারি।'
-            : 'Browse curated Indian and Bengali wedding visual samples across all eight signature categories. Click any frame to explore in full-screen lightbox view.'
+            ? 'বাঙালি বিবাহ, ঐতিহ্যবাহী সিঁদুরদান, গাঁটছড়া, গায়ে হলুদ, প্রি-ওয়েডিং, রিসেপশন, কাপল এবং শিশু ফটোগ্রাফির বাস্তব স্টুডিও গ্যালারি।'
+            : 'Explore authentic photographs captured by JUST A CLICK — Photography & Wedding Studio across Bengali weddings, rituals, pre-wedding sessions, haldi, receptions, couples, and baby milestones.'
         }
         image={STUDIO_MEDIA.heroWedding}
-        imageAlt="Bengali wedding couple beneath heritage Kolkata arches — editorial visual sample"
+        imageAlt="Just A Click Photography & Wedding Studio Portfolio Showcase"
       />
 
       <PortfolioGallery showHeader={false} />

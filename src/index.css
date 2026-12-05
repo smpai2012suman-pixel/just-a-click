@@ -515,6 +515,92 @@ html.dslr-cursor-active textarea {
   .luxury-door-backdrop-veil {
     transition: opacity 0.45s ease !important;
   }
+
+  .jac-crest-reveal,
+  .jac-crest-aura,
+  .lightbox-shutter-flash {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   JAC Golden Royal Crest 3D Reveal & Lightbox Shutter Flash
+   ========================================================================== */
+
+@keyframes jacCrestReveal3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(-28deg) scale(0.78);
+    filter: drop-shadow(0 0 0 rgba(214, 183, 122, 0));
+  }
+  32% {
+    opacity: 1;
+    transform: perspective(1100px) rotateY(0deg) scale(1.03);
+    filter: drop-shadow(0 0 38px rgba(214, 183, 122, 0.72));
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(1100px) rotateY(10deg) scale(1.06);
+    filter: drop-shadow(0 0 46px rgba(230, 203, 150, 0.85));
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(22deg) scale(1.22);
+    filter: drop-shadow(0 0 60px rgba(214, 183, 122, 0));
+  }
+}
+
+@keyframes jacCrestAuraPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.jac-crest-reveal {
+  animation: jacCrestReveal3D 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.jac-crest-aura {
+  background: radial-gradient(
+    circle,
+    rgba(255, 245, 214, 0.52) 0%,
+    rgba(214, 183, 122, 0.28) 38%,
+    rgba(214, 183, 122, 0.06) 68%,
+    transparent 100%
+  );
+  animation: jacCrestAuraPulse 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lightboxShutterFlash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.lightbox-shutter-flash {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 245, 239, 0.45) 55%,
+    rgba(214, 183, 122, 0.12) 100%
+  );
+  animation: lightboxShutterFlash 165ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 

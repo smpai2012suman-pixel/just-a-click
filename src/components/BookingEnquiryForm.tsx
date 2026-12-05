@@ -77,20 +77,6 @@ export function BookingEnquiryForm({
           : 'Please enter a valid email address.';
     }
 
-    if (!form.weddingDate.trim()) {
-      nextErrors.weddingDate =
-        lang === 'bn'
-          ? 'অনুগ্রহ করে সম্ভাব্য অনুষ্ঠানের তারিখ নির্বাচন করুন।'
-          : 'Please select your preferred event or wedding date.';
-    }
-
-    if (!form.weddingLocation.trim()) {
-      nextErrors.weddingLocation =
-        lang === 'bn'
-          ? 'অনুগ্রহ করে অনুষ্ঠানের স্থান বা শহরের নাম লিখুন।'
-          : 'Please enter the wedding or event location.';
-    }
-
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -222,29 +208,24 @@ export function BookingEnquiryForm({
               )}
             </div>
 
-            {/* Wedding Date */}
+            {/* Wedding / Event Date (Optional) */}
             <div>
               <label
                 htmlFor="weddingDate"
                 className="block text-xs font-medium tracking-[0.14em] text-[#D6B77A] uppercase mb-2"
               >
-                {lang === 'bn' ? 'বিয়ের / অনুষ্ঠানের তারিখ *' : 'Wedding Date *'}
+                {lang === 'bn'
+                  ? 'বিয়ের / অনুষ্ঠানের তারিখ (ঐচ্ছিক)'
+                  : 'Event / Wedding Date (Optional)'}
               </label>
               <input
                 id="weddingDate"
                 name="weddingDate"
                 type="date"
-                required
                 value={form.weddingDate}
                 onChange={handleChange}
                 className={`${inputBase} [color-scheme:dark]`}
               />
-              {errors.weddingDate && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-amber-300">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{errors.weddingDate}</span>
-                </p>
-              )}
             </div>
 
             {/* Event Type */}
@@ -270,34 +251,29 @@ export function BookingEnquiryForm({
               </select>
             </div>
 
-            {/* Wedding Location */}
+            {/* Event / Wedding Location (Optional) */}
             <div>
               <label
                 htmlFor="weddingLocation"
                 className="block text-xs font-medium tracking-[0.14em] text-[#D6B77A] uppercase mb-2"
               >
-                {lang === 'bn' ? 'অনুষ্ঠানের স্থান *' : 'Wedding Location *'}
+                {lang === 'bn'
+                  ? 'অনুষ্ঠানের স্থান (ঐচ্ছিক)'
+                  : 'Event / Wedding Location (Optional)'}
               </label>
               <input
                 id="weddingLocation"
                 name="weddingLocation"
                 type="text"
-                required
                 value={form.weddingLocation}
                 onChange={handleChange}
                 placeholder={
                   lang === 'bn'
-                    ? 'যেমন: কলকাতা, হাওড়া, সল্টলেক'
-                    : 'e.g., Kolkata, Salt Lake, Howrah'
+                    ? 'যেমন: কলকাতা, দমদম, সল্টলেক'
+                    : 'e.g., Kolkata, Dum Dum, Salt Lake'
                 }
                 className={inputBase}
               />
-              {errors.weddingLocation && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-amber-300">
-                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{errors.weddingLocation}</span>
-                </p>
-              )}
             </div>
 
             {/* Preferred Photography Service */}

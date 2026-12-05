@@ -3,6 +3,7 @@ import { UI_COPY } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
 import { PageHero } from '../components/PageHero';
 import { ContactSection } from '../components/ContactSection';
+import { DigitalBusinessCard } from '../components/DigitalBusinessCard';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import { FaqAccordion } from '../components/FaqAccordion';
 
@@ -16,14 +17,15 @@ export function ContactPage() {
         heading={t(UI_COPY.contactHeading)}
         subtitle={
           lang === 'bn'
-            ? 'কলকাতা, পশ্চিমবঙ্গ — আপনার ২০২৭ সালের বিবাহ ফটোগ্রাফি ও সিনেম্যাটোগ্রাফি বুকিংয়ের জন্য সরাসরি যোগাযোগ করুন।'
-            : 'Connect directly with Just A Click Photography & Wedding Studio in Kolkata via phone, WhatsApp, email, or our tailored booking enquiry form.'
+            ? 'বিবেকানন্দ পল্লী, রবীন্দ্রনগর, দমদম ক্যান্টনমেন্ট, কলকাতা — ৭০০০৬৫। সরাসরি কল, হোয়াটসঅ্যাপ, ডিজিটাল বিজনেস কার্ড বা বুকিং ফর্মের মাধ্যমে যোগাযোগ করুন।'
+            : 'Vivekananda Pally, Rabindra Nagar, Dum Dum Cantonment, Kolkata — 700065. Connect directly via phone, WhatsApp, email, Google Maps, or our Digital Business Card.'
         }
         image={STUDIO_MEDIA.bridalPortrait}
-        imageAlt="Fine-art Bengali bridal portrait in warm light — editorial visual sample"
+        imageAlt="Just A Click Photography & Wedding Studio Contact"
       />
 
       <ContactSection showHeader={false} />
+      <DigitalBusinessCard />
       <BookingEnquiryForm />
       <FaqAccordion />
     </div>

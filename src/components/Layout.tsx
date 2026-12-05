@@ -43,8 +43,18 @@ export function Layout({ children, onReplayIntro }: LayoutProps) {
   } = useWelcomeAudio();
 
   useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#090909] text-[#F8F5EF]">

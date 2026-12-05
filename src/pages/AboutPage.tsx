@@ -3,6 +3,7 @@ import { UI_COPY } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
 import { PageHero } from '../components/PageHero';
 import { AboutSection } from '../components/AboutSection';
+import { FounderProfileSection } from '../components/FounderProfileSection';
 import { WhyChooseSection } from '../components/WhyChooseSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { Booking2027Banner } from '../components/Booking2027Banner';
@@ -63,6 +64,7 @@ export function AboutPage() {
       />
 
       <AboutSection showReadMore={false} />
+      <FounderProfileSection />
 
       {/* Studio Creative Process Section */}
       <section className="py-20 sm:py-28 bg-[#090909]">

@@ -24,6 +24,9 @@ const INTRO_STORAGE_KEY = 'jac_intro_entered';
 export default function App() {
   const [introOpen, setIntroOpen] = useState<boolean>(() => {
     try {
+      if (window.location.hash === '#digital-card') {
+        return false;
+      }
       return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== 'true';
     } catch {
       return true;

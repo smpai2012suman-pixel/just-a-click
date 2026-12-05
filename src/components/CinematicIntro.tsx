@@ -11,7 +11,129 @@ interface CinematicIntroProps {
   onEnter: () => void;
 }
 
-type DoorPhase = 'closed' | 'opening';
+type DoorPhase = 'closed' | 'crest' | 'opening';
+
+function JacRoyalCrestEmblem({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
+  const isSmall = size === 'sm';
+
+  return (
+    <svg
+      viewBox="0 0 220 220"
+      className={isSmall ? 'h-16 w-16 sm:h-20 sm:w-20' : 'h-48 w-48 sm:h-60 sm:w-60'}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={`jacGoldMain-${size}`} x1="20" y1="15" x2="200" y2="205" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF5D6" />
+          <stop offset="30%" stopColor="#E6CB96" />
+          <stop offset="65%" stopColor="#D6B77A" />
+          <stop offset="100%" stopColor="#8E7038" />
+        </linearGradient>
+        <linearGradient id={`jacGoldDark-${size}`} x1="110" y1="20" x2="110" y2="200" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1A1711" />
+          <stop offset="100%" stopColor="#090909" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Royal Crest Circle & Ornate Hairline */}
+      <circle
+        cx="110"
+        cy="115"
+        r="86"
+        fill={`url(#jacGoldDark-${size})`}
+        fillOpacity="0.92"
+        stroke={`url(#jacGoldMain-${size})`}
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="110"
+        cy="115"
+        r="77"
+        stroke={`url(#jacGoldMain-${size})`}
+        strokeOpacity="0.55"
+        strokeWidth="1"
+        strokeDasharray="3 4"
+      />
+
+      {/* Subtle Diamond Royal Shield Frame */}
+      <path
+        d="M110 43 L172 115 L110 187 L48 115 Z"
+        stroke={`url(#jacGoldMain-${size})`}
+        strokeOpacity="0.38"
+        strokeWidth="1.1"
+      />
+
+      {/* Refined Royal Crown Above the Crest */}
+      <path
+        d="M84 44 L91 27 L102 36 L110 20 L118 36 L129 27 L136 44 Z"
+        fill={`url(#jacGoldMain-${size})`}
+      />
+      <rect
+        x="83"
+        y="46"
+        width="54"
+        height="4"
+        rx="2"
+        fill={`url(#jacGoldMain-${size})`}
+      />
+      <circle cx="110" cy="17" r="2.6" fill="#FFF5D6" />
+      <circle cx="90" cy="24" r="2" fill="#E6CB96" />
+      <circle cx="130" cy="24" r="2" fill="#E6CB96" />
+
+      {/* Left & Right Laurel Filigree Arcs */}
+      <path
+        d="M42 146 C30 124 30 98 44 76 M178 146 C190 124 190 98 176 76"
+        stroke={`url(#jacGoldMain-${size})`}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeOpacity="0.82"
+      />
+      <path
+        d="M74 176 C94 190 126 190 146 176"
+        stroke={`url(#jacGoldMain-${size})`}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeOpacity="0.8"
+      />
+
+      {/* Subtle Lens Aperture Marks at Cardinal Points */}
+      <line x1="110" y1="54" x2="110" y2="63" stroke={`url(#jacGoldMain-${size})`} strokeWidth="1.2" />
+      <line x1="110" y1="167" x2="110" y2="176" stroke={`url(#jacGoldMain-${size})`} strokeWidth="1.2" />
+      <line x1="46" y1="115" x2="55" y2="115" stroke={`url(#jacGoldMain-${size})`} strokeWidth="1.2" />
+      <line x1="165" y1="115" x2="174" y2="115" stroke={`url(#jacGoldMain-${size})`} strokeWidth="1.2" />
+
+      {/* Center Monogram: JAC */}
+      <text
+        x="110"
+        y="124"
+        textAnchor="middle"
+        fill={`url(#jacGoldMain-${size})`}
+        fontFamily="Playfair Display, Georgia, serif"
+        fontSize="44"
+        fontWeight="600"
+        letterSpacing="6"
+      >
+        JAC
+      </text>
+
+      <text
+        x="110"
+        y="148"
+        textAnchor="middle"
+        fill="#E6CB96"
+        fillOpacity="0.9"
+        fontFamily="Poppins, sans-serif"
+        fontSize="8.5"
+        fontWeight="500"
+        letterSpacing="3.4"
+      >
+        JUST A CLICK
+      </text>
+    </svg>
+  );
+}
 
 function DoorLeafArchitecturalPanel({ side }: { side: 'left' | 'right' }) {
   const isLeft = side === 'left';
@@ -35,7 +157,6 @@ function DoorLeafArchitecturalPanel({ side }: { side: 'left' | 'right' }) {
           {/* Upper Grand Recessed Panel */}
           <div className="relative flex-[1.35] border border-[#D6B77A]/25 bg-gradient-to-b from-[#151412]/80 via-[#0C0C0C]/90 to-[#080808]/95 shadow-[inset_0_2px_24px_rgba(0,0,0,0.85)]">
             <div className="absolute inset-2 sm:inset-3 border border-[#D6B77A]/15" />
-            {/* Corner Geometric Champagne-Gold Filigree Accents */}
             <span className="absolute top-2 left-2 h-3 w-3 border-t border-l border-[#D6B77A]/60" />
             <span className="absolute top-2 right-2 h-3 w-3 border-t border-r border-[#D6B77A]/60" />
             <span className="absolute bottom-2 left-2 h-3 w-3 border-b border-l border-[#D6B77A]/60" />
@@ -73,11 +194,8 @@ function DoorLeafArchitecturalPanel({ side }: { side: 'left' | 'right' }) {
           isLeft ? 'right-5 sm:right-9 md:right-14' : 'left-5 sm:left-9 md:left-14'
         } flex flex-col items-center`}
       >
-        {/* Escutcheon Backplate */}
         <div className="relative flex flex-col items-center justify-between h-32 sm:h-40 w-4 sm:w-5 border border-[#D6B77A]/45 bg-[#12100C]/90 py-3 shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
-          {/* Upper & Lower Gold Mounting Studs */}
           <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#FFF3D1] via-[#D6B77A] to-[#7C6234] shadow-sm" />
-          {/* Vertical Brushed-Gold Pull Bar */}
           <span className="luxury-door-handle absolute top-1/2 -translate-y-1/2 h-24 sm:h-28 w-1.5 sm:w-2 rounded-full" />
           <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#FFF3D1] via-[#D6B77A] to-[#7C6234] shadow-sm" />
         </div>
@@ -108,7 +226,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     timersRef.current = [];
   };
 
-  // Reset phase cleanly whenever the welcome entrance is opened or replayed
   useEffect(() => {
     if (isOpen) {
       clearScheduledTimers();
@@ -120,7 +237,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     };
   }, [isOpen]);
 
-  // Lock page scroll only while doors are closed/opening; restore immediately on reveal
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -134,45 +250,72 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     return null;
   }
 
+  const isTransitioning = phase !== 'closed';
   const isOpening = phase === 'opening';
 
   const handleSelectVoiceLang = (next: Language) => {
-    if (isOpening) return;
+    if (isTransitioning) return;
     setVoiceLang(next);
     setLang(next);
   };
 
   const handleEnterClick = () => {
-    if (isOpening) return;
+    if (isTransitioning) return;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    setPhase('opening');
     setShowTranscript(false);
 
-    // 1. Synchronized luxury double-door opening + gentle whoosh sound on user click
-    if (soundEnabledRef.current) {
-      luxuryDoorAudio.play(true);
+    if (prefersReducedMotion) {
+      setPhase('opening');
+      if (soundEnabledRef.current) {
+        luxuryDoorAudio.play(true);
+      }
+      const selectedLangAtClick = voiceLang;
+      timersRef.current.push(
+        window.setTimeout(() => {
+          if (soundEnabledRef.current) {
+            playOnceOnEnter(selectedLangAtClick, { skipChime: true, force: true });
+          }
+        }, 420),
+        window.setTimeout(() => {
+          onEnter();
+        }, 540)
+      );
+      return;
     }
 
-    // 2. Start selected English or Bengali welcome voice cleanly as door sound finishes (no overlap)
-    const voiceDelayMs = prefersReducedMotion ? 420 : 1680;
+    // Phase 1 (0–720ms): JAC Golden Royal Crest 3D reveal + golden glow at center seam
+    setPhase('crest');
+
+    // Synchronized luxury double-door audio begins right as the royal crest unlocks the doors
+    const soundTimer = window.setTimeout(() => {
+      if (soundEnabledRef.current) {
+        luxuryDoorAudio.play(true);
+      }
+    }, 520);
+
+    // Phase 2 (720–3050ms): Grand double doors swing open outward in opposite directions with golden light leak
+    const openDoorsTimer = window.setTimeout(() => {
+      setPhase('opening');
+    }, 720);
+
+    // Selected English or Bengali welcome voice starts smoothly after door audio tapers (zero overlap)
     const selectedLangAtClick = voiceLang;
     const voiceTimer = window.setTimeout(() => {
       if (soundEnabledRef.current) {
         playOnceOnEnter(selectedLangAtClick, { skipChime: true, force: true });
       }
-    }, voiceDelayMs);
-    timersRef.current.push(voiceTimer);
+    }, 2420);
 
-    // 3. Remove doors from active interaction layer once fully open, revealing the live homepage
-    const finishDelayMs = prefersReducedMotion ? 520 : 2250;
+    // Unmount entrance cleanly at ~3.05s (within 2.5–3.5s specification) to reveal live homepage
     const finishTimer = window.setTimeout(() => {
       onEnter();
-    }, finishDelayMs);
-    timersRef.current.push(finishTimer);
+    }, 3050);
+
+    timersRef.current.push(soundTimer, openDoorsTimer, voiceTimer, finishTimer);
   };
 
   return (
@@ -215,10 +358,23 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
         }`}
       />
 
-      {/* Foreground Entrance Content (Fades Cleanly as the Doors Swing Open) */}
+      {/* Centerpiece JAC Golden Royal Crest 3D Reveal on Enter Click */}
+      {isTransitioning && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
+        >
+          <div className="jac-crest-aura absolute h-72 w-72 sm:h-96 sm:w-96 rounded-full blur-2xl" />
+          <div className="jac-crest-reveal relative">
+            <JacRoyalCrestEmblem size="lg" />
+          </div>
+        </div>
+      )}
+
+      {/* Foreground Entrance Content (Fades Cleanly as the Royal Crest Illuminates & Doors Swing Open) */}
       <div
         className={`relative z-30 flex h-full flex-col justify-between transition-all duration-500 ease-out ${
-          isOpening
+          isTransitioning
             ? 'opacity-0 scale-95 pointer-events-none'
             : 'opacity-100 scale-100'
         }`}
@@ -277,14 +433,23 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
           </div>
         </div>
 
-        {/* Center Luxury Medallion Branding & Prominent ENTER WEBSITE Button */}
+        {/* Center Luxury Medallion Branding with Royal Crest & Prominent ENTER WEBSITE Button */}
         <div className="mx-auto flex max-w-2xl flex-col items-center px-6 text-center">
-          <div className="border border-[#D6B77A]/35 bg-[#090909]/86 px-7 py-9 sm:px-14 sm:py-12 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.88)]">
+          <div className="border border-[#D6B77A]/35 bg-[#090909]/88 px-7 py-8 sm:px-14 sm:py-10 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.88)]">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="mx-auto mb-3 flex justify-center drop-shadow-[0_0_20px_rgba(214,183,122,0.3)]"
+            >
+              <JacRoyalCrestEmblem size="sm" />
+            </motion.div>
+
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-4 text-[11px] sm:text-xs tracking-[0.28em] text-[#D6B77A] uppercase"
+              className="mb-3 text-[11px] sm:text-xs tracking-[0.28em] text-[#D6B77A] uppercase"
             >
               {t(UI_COPY.campaignBadge)}
             </motion.p>
@@ -293,7 +458,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.2 }}
-              className="mx-auto mb-5 h-px w-24 bg-[#D6B77A]/70"
+              className="mx-auto mb-4 h-px w-24 bg-[#D6B77A]/70"
               aria-hidden="true"
             />
 
@@ -310,7 +475,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.55 }}
-              className="mt-2.5 text-[11px] tracking-[0.3em] text-[#D6B77A]/90 uppercase sm:text-xs"
+              className="mt-2 text-[11px] tracking-[0.3em] text-[#D6B77A]/90 uppercase sm:text-xs"
             >
               Photography &amp; Wedding Studio
             </motion.p>
@@ -319,7 +484,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.78 }}
-              className="mt-6 font-serif-luxury text-lg italic text-[#F8F5EF]/95 sm:text-2xl"
+              className="mt-5 font-serif-luxury text-lg italic text-[#F8F5EF]/95 sm:text-2xl"
             >
               &ldquo;{t(UI_COPY.introTagline)}&rdquo;
             </motion.p>
@@ -328,7 +493,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 1.0 }}
-              className="mt-8 flex flex-col items-center gap-3.5"
+              className="mt-7 flex flex-col items-center gap-3.5"
             >
               <button
                 type="button"
@@ -347,11 +512,11 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
               <p className="text-xs text-[#B9B2A5] max-w-sm">
                 {soundEnabled
                   ? lang === 'bn'
-                    ? 'প্রবেশ করার সাথে সাথে স্টুডিওর দরজা খুলে যাবে এবং স্বাগতম ভয়েস শুরু হবে।'
-                    : 'Studio doors open upon entry, followed seamlessly by our welcome voice.'
+                    ? 'প্রবেশ করার সাথে সাথে রাজকীয় ক্রেস্ট উজ্জ্বল হয়ে স্টুডিওর দরজা খুলে যাবে এবং স্বাগতম ভয়েস শুরু হবে।'
+                    : 'Enter to illuminate the JAC crest, open the studio doors, and hear our welcome voice.'
                   : lang === 'bn'
                     ? 'শব্দ বন্ধ আছে — নীরবে স্টুডিওর দরজা খুলবে।'
-                    : 'Sound is muted — opening doors silently.'}
+                    : 'Sound is muted — opening studio doors silently.'}
               </p>
             </motion.div>
           </div>
