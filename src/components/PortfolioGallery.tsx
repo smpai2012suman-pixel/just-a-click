@@ -50,7 +50,6 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<AlbumCategoryId>('all');
   const [viewMode, setViewMode] = useState<GalleryViewMode>('albums');
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-  const [flashKey, setFlashKey] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
 
   const publishedAlbums = useMemo(
@@ -119,7 +118,6 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
 
   const openAlbumLightbox = (albumId: string, photoIndex = 0) => {
     setLightbox({ albumId, photoIndex });
-    setFlashKey((k) => k + 1);
     if (soundEnabled) {
       dslrShutterAudio.play({ enabled: true, enhanced: false });
     }
@@ -144,13 +142,11 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
     // Reached album boundary — transition cleanly to next/previous album
     if (direction === 1 && nextAlbum) {
       setLightbox({ albumId: nextAlbum.albumId, photoIndex: 0 });
-      setFlashKey((k) => k + 1);
     } else if (direction === -1 && prevAlbum) {
       setLightbox({
         albumId: prevAlbum.albumId,
         photoIndex: Math.max(0, prevAlbum.photos.length - 1),
       });
-      setFlashKey((k) => k + 1);
     }
   };
 
@@ -534,13 +530,6 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Subtle Brief Camera Shutter Flash Upon Opening Album */}
-            <div
-              key={flashKey}
-              aria-hidden="true"
-              className="lightbox-shutter-flash pointer-events-none fixed inset-0 z-50"
-            />
-
             {/* Top Album Lightbox Bar */}
             <div
               className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-3 border-b border-[#D6B77A]/18 bg-[#0B0B0B]/90"

@@ -58,7 +58,7 @@ export function ResilientImage({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#181612] via-[#121212] to-[#0D0D0D]"
+          className="absolute inset-0 bg-gradient-to-br from-[#161411] via-[#111111] to-[#0D0D0D]"
         />
       )}
       <img

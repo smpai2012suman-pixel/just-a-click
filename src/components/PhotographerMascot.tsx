@@ -52,8 +52,8 @@ export function PhotographerMascot() {
           strokeLinecap="round"
         />
 
-        {/* Camera Group (subtle shutter dip animation) */}
-        <g className="jac-mascot-camera">
+        {/* Camera Group */}
+        <g>
           {/* DSLR Pentaprism & Hot-Shoe Flash */}
           <path
             d="M20.5 24.6 L22 22.3 H26 L27.5 24.6 Z"
@@ -129,26 +129,7 @@ export function PhotographerMascot() {
           />
           {/* Lens Glass Glint */}
           <circle cx="22.9" cy="29.1" r="0.8" fill="#F8F5EF" fillOpacity="0.9" />
-
-          {/* Periodic Subtle Lens Flash Starburst */}
-          <g className="jac-mascot-flash">
-            <circle cx="24" cy="30.2" r="7.5" fill="url(#mascotFlashGrad)" />
-            <path
-              d="M24 22.8 V37.6 M16.6 30.2 H31.4 M19 25.2 L29 35.2 M29 25.2 L19 35.2"
-              stroke="#FFF8E2"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-          </g>
         </g>
-
-        <defs>
-          <radialGradient id="mascotFlashGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-            <stop offset="45%" stopColor="#E6CB96" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#D6B77A" stopOpacity="0" />
-          </radialGradient>
-        </defs>
       </svg>
     </span>
   );

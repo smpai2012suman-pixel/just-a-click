@@ -56,10 +56,6 @@ export function DslrCameraCursor() {
   soundEnabledRef.current = soundEnabled;
 
   const [bursts, setBursts] = useState<ShutterBurst[]>([]);
-  const [viewportFlash, setViewportFlash] = useState<{
-    id: number;
-    enhanced: boolean;
-  } | null>(null);
   const [cursorSupported, setCursorSupported] = useState(false);
 
   const cursorRef = useRef<HTMLDivElement | null>(null);
@@ -266,16 +262,6 @@ export function DslrCameraCursor() {
 
       setBursts((prev) => [...prev.slice(-3), burst]);
 
-      // Subtle brief camera flash veil (100-180ms), skipped under reduced-motion
-      if (!reducedMotionRef.current) {
-        setViewportFlash({ id, enhanced });
-        const flashTimer = window.setTimeout(() => {
-          setViewportFlash((current) => (current?.id === id ? null : current));
-          cleanupTimers.delete(flashTimer);
-        }, enhanced ? 175 : 135);
-        cleanupTimers.add(flashTimer);
-      }
-
       const burstTimer = window.setTimeout(() => {
         setBursts((prev) => prev.filter((item) => item.id !== id));
         cleanupTimers.delete(burstTimer);
@@ -293,20 +279,7 @@ export function DslrCameraCursor() {
 
   return (
     <>
-      {/* Brief Full-Frame Subtle Camera Flash Veil (135ms-175ms) */}
-      {viewportFlash && (
-        <div
-          key={viewportFlash.id}
-          aria-hidden="true"
-          className={`pointer-events-none fixed inset-0 z-[9996] ${
-            viewportFlash.enhanced
-              ? 'dslr-viewport-flash-enhanced'
-              : 'dslr-viewport-flash'
-          }`}
-        />
-      )}
-
-      {/* Click-Point Shutter Burst, Aperture Iris & Photographic Sparkles */}
+      {/* Click-Point Subtle Aperture Ring & Photographic Sparkles (No Screen Blinking/Flashing) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[9997] overflow-hidden"
@@ -319,14 +292,7 @@ export function DslrCameraCursor() {
             }}
             className="absolute top-0 left-0 will-change-transform"
           >
-            {/* Quick Bright White Point Flash (120-165ms) */}
-            <span
-              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${
-                burst.enhanced ? 'dslr-point-flash-enhanced' : 'dslr-point-flash'
-              }`}
-            />
-
-            {/* Expanding Circular Lens Flash Ring & Soft Glow */}
+            {/* Expanding Circular Lens Ring & Soft Glow */}
             <span
               className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${
                 burst.enhanced ? 'dslr-lens-ring-enhanced' : 'dslr-lens-ring'

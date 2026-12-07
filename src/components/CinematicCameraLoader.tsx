@@ -11,7 +11,7 @@ const LOADER_SESSION_KEY = 'jac_camera_loader_seen';
  * are never delayed. Smoothly transitions into the existing double-door entrance.
  */
 export function CinematicCameraLoader() {
-  const [phase, setPhase] = useState<'loading' | 'flashing' | 'exiting' | 'done'>(() => {
+  const [phase, setPhase] = useState<'loading' | 'exiting' | 'done'>(() => {
     try {
       if (window.location.hash === '#digital-card') return 'done';
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -34,7 +34,6 @@ export function CinematicCameraLoader() {
     const minBeatMs = 760;
     const maxWaitMs = 1500;
 
-    let flashTimer: number | undefined;
     let exitTimer: number | undefined;
     let doneTimer: number | undefined;
     let fallbackTimer: number | undefined;
@@ -47,21 +46,17 @@ export function CinematicCameraLoader() {
       const elapsed = performance.now() - startTime;
       const remaining = Math.max(0, minBeatMs - elapsed);
 
-      flashTimer = window.setTimeout(() => {
-        setPhase('flashing');
+      exitTimer = window.setTimeout(() => {
+        setPhase('exiting');
 
-        exitTimer = window.setTimeout(() => {
-          setPhase('exiting');
-
-          doneTimer = window.setTimeout(() => {
-            try {
-              window.sessionStorage.setItem(LOADER_SESSION_KEY, 'true');
-            } catch {
-              // Ignore storage restrictions
-            }
-            setPhase('done');
-          }, 360);
-        }, 160);
+        doneTimer = window.setTimeout(() => {
+          try {
+            window.sessionStorage.setItem(LOADER_SESSION_KEY, 'true');
+          } catch {
+            // Ignore storage restrictions
+          }
+          setPhase('done');
+        }, 360);
       }, remaining);
     };
 
@@ -93,7 +88,6 @@ export function CinematicCameraLoader() {
     return () => {
       cancelled = true;
       if (fallbackTimer) window.clearTimeout(fallbackTimer);
-      if (flashTimer) window.clearTimeout(flashTimer);
       if (exitTimer) window.clearTimeout(exitTimer);
       if (doneTimer) window.clearTimeout(doneTimer);
     };
@@ -202,14 +196,6 @@ export function CinematicCameraLoader() {
           Photography &amp; Wedding Studio
         </p>
       </div>
-
-      {/* Brief Crisp Photographic Shutter Flash Upon Completion */}
-      {phase === 'flashing' && (
-        <div
-          aria-hidden="true"
-          className="camera-loader-shutter-flash pointer-events-none absolute inset-0 z-20"
-        />
-      )}
     </div>
   );
 }
