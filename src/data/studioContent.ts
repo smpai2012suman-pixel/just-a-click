@@ -37,6 +37,7 @@ export interface ServiceItem {
   highlights: { en: string[]; bn: string[] };
   image: string;
   imagePosition?: string;
+  visualTreatment?: 'drone' | 'album';
   alt: BilingualText;
 }
 
@@ -69,11 +70,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Sacred wedding rituals', 'Emotional family portraits', 'Editorial couple frames'],
       bn: ['পবিত্র বিবাহ আচার', 'পরিবারের আবেগঘন মুহূর্ত', 'এডিটোরিয়াল কাপল ফ্রেম'],
     },
-    image: STUDIO_MEDIA.heroWedding,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.weddingAisleWide,
+    imagePosition: 'object-[50%_28%]',
     alt: {
-      en: 'Editorial sample of a Bengali bride and groom in a heritage Kolkata courtyard',
-      bn: 'কলকাতার ঐতিহ্যবাহী প্রাঙ্গণে বাঙালি বর-কনের বিবাহ ফটোগ্রাফি স্যাম্পল',
+      en: 'Bengali newlywed couple holding Gatchhora beneath crimson wedding drapes and chandeliers',
+      bn: 'লাল পর্দা ও ঝাড়বাতির আলোয় গাঁটছড়া ধরে থাকা বাঙালি নবদম্পতির বিবাহ ফটোগ্রাফি',
     },
   },
   {
@@ -93,11 +94,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Cinematic storytelling', 'Wedding teasers & highlights', 'Full ceremony narratives'],
       bn: ['সিনেম্যাটিক গল্পবুনন', 'ওয়েডিং টিজার ও হাইলাইটস', 'সম্পূর্ণ অনুষ্ঠানের ডকুমেন্টেশন'],
     },
-    image: STUDIO_MEDIA.royalReception,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.heroWedding,
+    imagePosition: 'object-[50%_25%]',
     alt: {
-      en: 'Editorial sample of a luxury Indian wedding reception film frame under warm fairy lights',
-      bn: 'আলোকসজ্জিত রিসেপশন হলে সিনেম্যাটিক বিবাহ ফিল্মের স্যাম্পল দৃশ্য',
+      en: 'Bengali reception couple glowing beneath golden fairy lights reflected across water',
+      bn: 'সোনালি আলোর প্রতিফলনের মাঝে বাঙালি নবদম্পতির সিনেম্যাটিক ফ্রেম',
     },
   },
   {
@@ -117,11 +118,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Natural unscripted expressions', 'Intimate family interactions', 'Story-first documentary framing'],
       bn: ['স্বতঃস্ফূর্ত অভিব্যক্তি', 'পরিবারের অন্তরঙ্গ মুহূর্ত', 'গল্পনির্ভর ডকুমেন্টারি ফ্রেমিং'],
     },
-    image: STUDIO_MEDIA.haldiMehendi,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.candidFairyLight,
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of a candid smiling Indian bride amidst floating marigold petals',
-      bn: 'গাঁদা ফুলের পাপড়ির মাঝে হাস্যোজ্জ্বল কনের ক্যান্ডিড ফটোগ্রাফি স্যাম্পল',
+      en: 'Smiling Bengali bride playfully pinching her groom cheeks beneath warm golden fairy lights',
+      bn: 'সোনালি আলোর নিচে বরের গালে কনের মিষ্টি খুনসুটির ক্যান্ডিড ছবি',
     },
   },
   {
@@ -142,10 +143,10 @@ export const SERVICES_LIST: ServiceItem[] = [
       bn: ['সম্পূর্ণ আচার-অনুষ্ঠান কভারেজ', 'পরিবার ও গুরুজনদের পোর্ট্রেট', 'ক্ল্যাসিক ও পরিচ্ছন্ন কম্পোজিশন'],
     },
     image: STUDIO_MEDIA.hinduRitual,
-    imagePosition: 'object-center',
+    imagePosition: 'object-[50%_25%]',
     alt: {
-      en: 'Editorial sample of a traditional Bengali Hindu wedding ceremony by the sacred fire',
-      bn: 'হোমাগ্নির পাশে ঐতিহ্যবাহী বাঙালি বিবাহ অনুষ্ঠানের স্যাম্পল ছবি',
+      en: 'Traditional Bengali wedding couple smiling while lifting their sacred Gatchhora knot',
+      bn: 'পবিত্র গাঁটছড়া বাঁধনে হাস্যোজ্জ্বল বাঙালি বর-কনের ঐতিহ্যবাহী বিবাহ ছবি',
     },
   },
   {
@@ -166,10 +167,10 @@ export const SERVICES_LIST: ServiceItem[] = [
       bn: ['কলকাতার ঐতিহ্য ও আউটডোর কনসেপ্ট', 'স্বচ্ছন্দ পোজিং গাইডেন্স', 'সোনালি আলোর এডিটোরিয়াল শট'],
     },
     image: STUDIO_MEDIA.preWeddingKolkata,
-    imagePosition: 'object-center',
+    imagePosition: 'object-[50%_35%]',
     alt: {
-      en: 'Editorial sample of a Kolkata golden hour pre-wedding couple portrait under heritage arches',
-      bn: 'কলকাতার ঐতিহ্যবাহী খিলানের নিচে সোনালি আলোয় প্রি-ওয়েডিং ফটোশুট স্যাম্পল',
+      en: 'Romantic outdoor pre-wedding couple touching foreheads at golden sunset',
+      bn: 'সোনালি সূর্যাস্তের আলোয় খোলা আকাশের নিচে দম্পতির প্রি-ওয়েডিং ছবি',
     },
   },
   {
@@ -189,11 +190,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Ring & Ashirbaad close-ups', 'Couple romance portraits', 'Warm family celebration frames'],
       bn: ['আংটি বদল ও আশীর্বাদের ক্লোজ-আপ', 'কাপল পোর্ট্রেট', 'দুই পরিবারের মিলনের ছবি'],
     },
-    image: STUDIO_MEDIA.royalReception,
-    imagePosition: 'object-top',
+    image: STUDIO_MEDIA.engagementCouple,
+    imagePosition: 'object-[50%_20%]',
     alt: {
-      en: 'Editorial sample of a couple celebrating their engagement evening in Kolkata',
-      bn: 'কলকাতায় এনগেজমেন্ট সন্ধ্যায় নবদম্পতির স্যাম্পল ছবি',
+      en: 'Couple portrait framed against warm golden evening bokeh lights',
+      bn: 'সন্ধ্যার সোনালি বোকেহ আলোয় দম্পতির অভিজাত পোর্ট্রেট',
     },
   },
   {
@@ -214,10 +215,10 @@ export const SERVICES_LIST: ServiceItem[] = [
       bn: ['হলুদ ও গাঁদা ফুলের উজ্জ্বল রঙ', 'প্রাণবন্ত ক্যান্ডিড আবেগ', 'বাঙালি গায়ে হলুদের ঐতিহ্য'],
     },
     image: STUDIO_MEDIA.haldiMehendi,
-    imagePosition: 'object-center',
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of a sunlit Indian Haldi ceremony with marigold petals',
-      bn: 'গাঁদা ফুলের পাপড়িসহ গায়ে হলুদ অনুষ্ঠানের স্যাম্পল ছবি',
+      en: 'Bengali bride smiling during traditional Gaye Holud turmeric water blessing over betel leaf',
+      bn: 'পানপাতা ও পিতলের থালায় বাঙালি কনের ঐতিহ্যবাহী গায়ে হলুদ অনুষ্ঠান',
     },
   },
   {
@@ -237,11 +238,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Fine henna detail photography', 'Music & celebration candids', 'Warm daylight portraiture'],
       bn: ['মেহেন্দির সূক্ষ্ম ডিটেইল ফটোগ্রাফি', 'নাচ-গান ও ক্যান্ডিড ফ্রেম', 'প্রাকৃতিক আলোয় পোর্ট্রেট'],
     },
-    image: STUDIO_MEDIA.haldiMehendi,
-    imagePosition: 'object-left',
+    image: STUDIO_MEDIA.mehendiBridal,
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of an Indian bride showcasing intricate henna mehendi during celebrations',
-      bn: 'মেহেন্দি অনুষ্ঠানে হাতে নকশা করা কনের স্যাম্পল ছবি',
+      en: 'Bengali bride showcasing intricate bridal henna and shakha-pola bangles while holding shola mukut',
+      bn: 'মেহেন্দি রাঙা হাত, শাঁখা-পলা ও শোলার মুকুটে বাঙালি কনের ছবি',
     },
   },
   {
@@ -262,10 +263,10 @@ export const SERVICES_LIST: ServiceItem[] = [
       bn: ['সন্ধ্যার রাজকীয় কাপল পোর্ট্রেট', 'সাজসজ্জা ও আলোকসজ্জার ছবি', 'অতিথি ও পরিবারের আন্তরিক ফ্রেম'],
     },
     image: STUDIO_MEDIA.royalReception,
-    imagePosition: 'object-center',
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of a grand Indian wedding reception portrait in Kolkata',
-      bn: 'কলকাতার রিসেপশন সন্ধ্যায় নবদম্পতির অভিজাত স্যাম্পল ছবি',
+      en: 'Newlywed Bengali bride in royal purple Banarasi and groom in velvet-stole sherwani at reception',
+      bn: 'বেগুনি বেনারসি ও শেরওয়ানিতে রিসেপশন সন্ধ্যায় বাঙালি নবদম্পতির ছবি',
     },
   },
   {
@@ -286,10 +287,10 @@ export const SERVICES_LIST: ServiceItem[] = [
       bn: ['ফাইন-আর্ট এডিটোরিয়াল লাইটিং', 'বেনারসি, গয়না ও চন্দনের ডিটেইল', 'মার্জিত ও স্বাচ্ছন্দ্যময় নির্দেশনা'],
     },
     image: STUDIO_MEDIA.bridalPortrait,
-    imagePosition: 'object-top',
+    imagePosition: 'object-[50%_18%]',
     alt: {
-      en: 'Editorial sample portrait of a Bengali bride in crimson Banarasi silk by a heritage doorway',
-      bn: 'ঐতিহ্যবাহী দরজার পাশে লাল বেনারসি পরা বাঙালি কনের পোর্ট্রেট স্যাম্পল',
+      en: 'Close-up bridal portrait of a smiling Bengali bride in chandan art and gold jewellery during Sindoor Daan',
+      bn: 'চন্দনের আলপনা, মুকুট ও সোনার গয়নায় সজ্জিত বাঙালি কনের ব্রাইডাল পোর্ট্রেট',
     },
   },
   {
@@ -309,11 +310,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Intimate romantic framing', 'Editorial composition', 'Timeless color palettes'],
       bn: ['অন্তরঙ্গ রোমান্টিক ফ্রেমিং', 'এডিটোরিয়াল কম্পোজিশন', 'চিরন্তন ও মার্জিত কালার টোন'],
     },
-    image: STUDIO_MEDIA.preWeddingKolkata,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.coupleWaterfront,
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of an Indian couple portrait bathed in golden sunset light',
-      bn: 'সোনালি সূর্যাস্তের আলোয় ভারতীয় দম্পতির পোর্ট্রেট স্যাম্পল',
+      en: 'Smiling couple embracing outdoors along a breezy palm-lined waterfront',
+      bn: 'জলাশয়ের ধারে প্রাকৃতিক আলোয় হাস্যোজ্জ্বল দম্পতির কাপল পোর্ট্রেট',
     },
   },
   {
@@ -333,11 +334,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Grand venue scale reveals', 'Aerial procession perspectives', 'Seamless cinema integration'],
       bn: ['ভেন্যুর বিশালত্বের এরিয়াল দৃশ্য', 'বরযাত্রী ও এন্ট্রির বিশেষ শট', 'সিনেম্যাটিক ফিল্মের সাথে সামঞ্জস্যপূর্ণ'],
     },
-    image: STUDIO_MEDIA.heroWedding,
-    imagePosition: 'object-top',
+    image: STUDIO_MEDIA.weddingAisleWide,
+    visualTreatment: 'drone',
     alt: {
-      en: 'Editorial sample showing architectural grandeur of a Kolkata heritage wedding venue',
-      bn: 'কলকাতার ঐতিহ্যবাহী বিবাহ ভেন্যুর বিশাল প্রাঙ্গণের স্যাম্পল দৃশ্য',
+      en: 'Aerial cinema perspective graphic representing Drone Photography and Videography by Just A Click',
+      bn: 'জাস্ট আ ক্লিক স্টুডিওর ড্রোন ফটোগ্রাফি ও ভিডিওগ্রাফি ভিজ্যুয়াল প্রতীক',
     },
   },
   {
@@ -357,11 +358,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Joyful candid moments', 'Decor & celebration highlights', 'Multi-generational family portraits'],
       bn: ['আনন্দঘন ক্যান্ডিড মুহূর্ত', 'সাজসজ্জা ও অনুষ্ঠানের হাইলাইটস', 'সব প্রজন্মের পারিবারিক ছবি'],
     },
-    image: STUDIO_MEDIA.haldiMehendi,
-    imagePosition: 'object-right',
+    image: STUDIO_MEDIA.birthdayKids,
+    imagePosition: 'object-[50%_18%]',
     alt: {
-      en: 'Editorial sample of joyful Indian family celebration photography',
-      bn: 'পারিবারিক জন্মদিনের আনন্দঘন অনুষ্ঠানের স্যাম্পল ছবি',
+      en: 'Cheerful young girl in festive yellow dress smiling outdoors during birthday portrait session',
+      bn: 'হলুদ পোশাকে হাসিখুশি শিশুর জন্মদিন ও কিডস পোর্ট্রেট ফটোগ্রাফি',
     },
   },
   {
@@ -381,11 +382,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Timeless couple portraits', 'Evening celebration documentation', 'Heartfelt family toasts'],
       bn: ['চিরন্তন কাপল পোর্ট্রেট', 'সন্ধ্যার অনুষ্ঠানের কভারেজ', 'পরিবারের আবেগঘন মুহূর্ত'],
     },
-    image: STUDIO_MEDIA.royalReception,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.anniversaryCouple,
+    imagePosition: 'object-[50%_20%]',
     alt: {
-      en: 'Editorial sample of an elegant evening couple anniversary celebration',
-      bn: 'মার্জিত সন্ধ্যায় বিবাহবার্ষিকী উদযাপনের স্যাম্পল ছবি',
+      en: 'Graceful couple dressed in teal silk saree and tailored navy suit during evening celebration',
+      bn: 'সন্ধ্যার অনুষ্ঠানে মার্জিত সাজে দম্পতির বিবাহবার্ষিকী পোর্ট্রেট',
     },
   },
   {
@@ -405,11 +406,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Gentle, comfort-first pacing', 'Soft editorial illumination', 'Couple & solo motherhood portraits'],
       bn: ['স্বাচ্ছন্দ্যময় ও শান্ত পরিবেশ', 'নরম ও নান্দনিক আলো', 'দম্পতি ও মায়ের স্নিগ্ধ পোর্ট্রেট'],
     },
-    image: STUDIO_MEDIA.bridalPortrait,
-    imagePosition: 'object-center',
+    image: STUDIO_MEDIA.maternityCouple,
+    imagePosition: 'object-[50%_18%]',
     alt: {
-      en: 'Editorial sample showing soft window-lit fine-art Indian portraiture aesthetic',
-      bn: 'জানালার নরম আলোয় ফাইন-আর্ট পোর্ট্রেটের স্যাম্পল দৃশ্য',
+      en: 'Expecting parents embracing warmly outdoors along a shaded green tree-lined avenue',
+      bn: 'সবুজ পথের ধারে হবু মা-বাবার স্নিগ্ধ ও আবেগঘন ম্যাটারনিটি ফটোগ্রাফি',
     },
   },
   {
@@ -429,11 +430,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Gentle, patient sessions', 'Annaprashan & milestone coverage', 'Warm parent-and-baby portraits'],
       bn: ['ধৈর্যশীল ও নিরাপদ ফটোশুট', 'অন্নপ্রাশন ও মাইলফলক কভারেজ', 'মা-বাবা ও শিশুর মধুর ছবি'],
     },
-    image: STUDIO_MEDIA.hinduRitual,
-    imagePosition: 'object-left',
+    image: STUDIO_MEDIA.babyAnnaprashan,
+    imagePosition: 'object-[50%_20%]',
     alt: {
-      en: 'Editorial sample of warm traditional Bengali family celebration storytelling',
-      bn: 'বাঙালি পারিবারিক ও অন্নপ্রাশন অনুষ্ঠানের উষ্ণ ফটোগ্রাফি স্যাম্পল',
+      en: 'Smiling baby dressed in traditional peacock-feather crown with wooden flute during milestone portrait',
+      bn: 'ময়ূরপালকের মুকুট ও বাঁশি হাতে ছোট্ট শিশুর অন্নপ্রাশন ও মাইলফলক ফটোগ্রাফি',
     },
   },
   {
@@ -453,11 +454,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Multi-generational portraits', 'Home or heritage settings', 'Natural warmth & connection'],
       bn: ['সকল প্রজন্মের একত্র পোর্ট্রেট', 'বাড়িতে বা ঐতিহ্যবাহী স্থানে শট', 'আন্তরিক ও স্বাভাবিক অভিব্যক্তি'],
     },
-    image: STUDIO_MEDIA.heroWedding,
-    imagePosition: 'object-bottom',
+    image: STUDIO_MEDIA.familyCelebration,
+    imagePosition: 'object-[50%_22%]',
     alt: {
-      en: 'Editorial sample of warm heritage family celebration framing in Kolkata',
-      bn: 'কলকাতার পারিবারিক উদযাপনের স্যাম্পল ছবি',
+      en: 'Joyful expecting couple holding hands outdoors celebrating family milestones together',
+      bn: 'প্রকৃতির মাঝে হাত ধরে থাকা পরিবারের মধুর উদযাপনের ছবি',
     },
   },
   {
@@ -477,11 +478,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       en: ['Minimal editorial page layouts', 'Curated narrative sequencing', 'Heirloom-grade presentation'],
       bn: ['মিনিমাল এডিটোরিয়াল লেআউট', 'ধারাবাহিক গল্পনির্ভর বিন্যাস', 'প্রিমিয়াম ও দীর্ঘস্থায়ী প্রিন্টিং'],
     },
-    image: STUDIO_MEDIA.bridalPortrait,
-    imagePosition: 'object-bottom',
+    image: STUDIO_MEDIA.bridalWide,
+    visualTreatment: 'album',
     alt: {
-      en: 'Editorial sample representing timeless fine-art wedding album presentation',
-      bn: 'প্রিমিয়াম ওয়েডিং অ্যালবাম ডিজাইনের জন্য ফাইন-আর্ট স্যাম্পল ছবি',
+      en: 'Bespoke gold-foil wedding album spread visual graphic by Just A Click Studio',
+      bn: 'জাস্ট আ ক্লিক স্টুডিওর প্রিমিয়াম ওয়েডিং অ্যালবাম ডিজাইনের ভিজ্যুয়াল প্রতীক',
     },
   },
 ];
@@ -528,130 +529,88 @@ export interface PortfolioItem {
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'sample-bengali-courtyard',
-    title: { en: 'Twilight in Heritage Kolkata', bn: 'ঐতিহ্যবাহী কলকাতার গোধূলি' },
-    category: 'bengali-wedding',
-    categoryLabel: { en: 'Bengali Wedding', bn: 'বাঙালি বিবাহ' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
+    id: 'story-fairylight-reception',
+    title: { en: 'Starlight Under Golden Lights', bn: 'সোনালি আলোর রিসেপশন সন্ধ্যা' },
+    category: 'reception',
+    categoryLabel: { en: 'Reception', bn: 'রিসেপশন' },
+    location: { en: 'Kolkata · Real Client Story', bn: 'কলকাতা · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Sample editorial study of Banarasi crimson silk, gold zari, and chandelier warmth in a classical courtyard.',
-      bn: 'ঐতিহ্যবাহী প্রাঙ্গণে লাল বেনারসি ও সোনালি ঝাড়বাতির আলোয় বাঙালি বিয়ের এডিটোরিয়াল স্যাম্পল।',
+      en: 'Evening reception celebration beneath cascading golden fairy lights reflecting across water.',
+      bn: 'সোনালি আলোর চাঁদোয়ার নিচে রিসেপশন সন্ধ্যায় নবদম্পতির প্রাণবন্ত মুহূর্ত।',
     },
     image: STUDIO_MEDIA.heroWedding,
     aspect: 'wide',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_25%]',
   },
   {
-    id: 'sample-bridal-window',
-    title: { en: 'Quiet Grace Before the Vows', bn: 'শুভ মুহূর্তের আগের স্নিগ্ধতা' },
+    id: 'story-sindoor-daan',
+    title: { en: 'Radiant Sindoor Daan', bn: 'শুভ সিঁদুরদান' },
     category: 'bride-groom-portraits',
     categoryLabel: { en: 'Bride & Groom Portraits', bn: 'বর ও কনের পোর্ট্রেট' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
+    location: { en: 'Kolkata · Real Client Story', bn: 'কলকাতা · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Fine-art bridal portrait showcasing traditional Bengali chandan motifs, shakha pola, and window light.',
-      bn: 'চন্দন, শাঁখা-পলা এবং জানালার সোনালি আলোয় বাঙালি কনের ফাইন-আর্ট পোর্ট্রেট স্যাম্পল।',
+      en: 'Intimate Bengali bridal portrait with traditional chandan art, mukut, and heirloom jewellery.',
+      bn: 'চন্দনের আলপনা, মুকুট ও সোনার গয়নায় বাঙালি কনের শুভ সিঁদুরদানের মুহূর্ত।',
     },
     image: STUDIO_MEDIA.bridalPortrait,
     aspect: 'tall',
     objectPosition: 'object-top',
   },
   {
-    id: 'sample-sacred-fire',
-    title: { en: 'Vows by the Sacred Fire', bn: 'হোমাগ্নির সামনে পবিত্র শপথ' },
+    id: 'story-gatchhora-ritual',
+    title: { en: 'Sacred Gatchhora Knot', bn: 'পবিত্র গাঁটছড়া বাঁধন' },
     category: 'hindu-rituals',
     categoryLabel: { en: 'Hindu Wedding Rituals', bn: 'হিন্দু বিবাহ আচার' },
-    location: { en: 'Editorial Sample · West Bengal', bn: 'স্যাম্পল ভিজ্যুয়াল · পশ্চিমবঙ্গ' },
+    location: { en: 'West Bengal · Real Client Story', bn: 'পশ্চিমবঙ্গ · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Atmospheric documentary visual of sacred fire rituals, joined hands, and fragrant incense smoke.',
-      bn: 'হোমাগ্নির আলো, ধূপের ধোঁয়া এবং পবিত্র বন্ধনের ডকুমেন্টারি স্যাম্পল ভিজ্যুয়াল।',
+      en: 'Bride and groom smiling joyfully while lifting their knotted Gatchhora cloth during the ritual.',
+      bn: 'বাঙালি বিবাহে পবিত্র গাঁটছড়া ধরে বর ও কনের হাস্যোজ্জ্বল মুহূর্ত।',
     },
     image: STUDIO_MEDIA.hinduRitual,
     aspect: 'standard',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_25%]',
   },
   {
-    id: 'sample-golden-colonnade',
-    title: { en: 'Golden Hour on the Hooghly', bn: 'গঙ্গাতীরে সোনালি বিকেল' },
+    id: 'story-sunset-prewedding',
+    title: { en: 'Golden Sunset Forehead Touch', bn: 'গোধূলি সূর্যাস্তে প্রি-ওয়েডিং' },
     category: 'pre-wedding',
     categoryLabel: { en: 'Pre-Wedding', bn: 'প্রি-ওয়েডিং' },
-    location: { en: 'Editorial Sample · Kolkata Heritage', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা হেরিটেজ' },
+    location: { en: 'Kolkata · Real Client Story', bn: 'কলকাতা · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Romantic pre-wedding editorial framed beneath timeless colonial arches bathed in sunset amber.',
-      bn: 'কলকাতার ঐতিহ্যবাহী খিলান ও সূর্যাস্তের আলোয় রোমান্টিক প্রি-ওয়েডিং স্যাম্পল।',
+      en: 'Backlit golden-hour outdoor pre-wedding frame capturing quiet affection at dusk.',
+      bn: 'অস্তগামী সূর্যের সোনালি আলোয় খোলা আকাশের নিচে রোমান্টিক প্রি-ওয়েডিং ফ্রেম।',
     },
     image: STUDIO_MEDIA.preWeddingKolkata,
     aspect: 'wide',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_35%]',
   },
   {
-    id: 'sample-marigold-laughter',
-    title: { en: 'Petals & Turmeric Laughter', bn: 'হলুদ ও গাঁদা ফুলের হাসি' },
+    id: 'story-gaye-holud',
+    title: { en: 'Bengali Gaye Holud Blessing', bn: 'ঐতিহ্যবাহী গায়ে হলুদ' },
     category: 'haldi-mehendi',
     categoryLabel: { en: 'Haldi & Mehendi', bn: 'হলুদ ও মেহেন্দি' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
+    location: { en: 'Kolkata · Real Client Story', bn: 'কলকাতা · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Sun-kissed Haldi and Mehendi study capturing floating marigold petals and joyful spontaneity.',
-      bn: 'গাঁদা ফুলের পাপড়ি ও রোদমাখা সকালে গায়ে হলুদ এবং মেহেন্দির প্রাণবন্ত স্যাম্পল।',
+      en: 'Sunlit morning Gaye Holud ritual with turmeric water poured over a betel leaf.',
+      bn: 'পানপাতা ও পিতলের থালায় বাঙালি কনের গায়ে হলুদ স্নানের প্রাণবন্ত মুহূর্ত।',
     },
     image: STUDIO_MEDIA.haldiMehendi,
     aspect: 'standard',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_22%]',
   },
   {
-    id: 'sample-reception-lights',
-    title: { en: 'Beneath a Canopy of Gold', bn: 'সোনালি আলোর চাঁদোয়ার নিচে' },
+    id: 'story-purple-banarasi',
+    title: { en: 'Royal Purple Banarasi Reception', bn: 'রাজকীয় বেগুনি বেনারসি রিসেপশন' },
     category: 'reception',
     categoryLabel: { en: 'Reception', bn: 'রিসেপশন' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
+    location: { en: 'Kolkata · Real Client Story', bn: 'কলকাতা · বাস্তব ক্লায়েন্ট গ্যালারি' },
     caption: {
-      en: 'Grand evening reception framing with cascading warm lights, floral chandeliers, and timeless poise.',
-      bn: 'উষ্ণ ঝাড়বাতি ও ফুলের সাজসজ্জার মাঝে রিসেপশন সন্ধ্যার অভিজাত স্যাম্পল ভিজ্যুয়াল।',
+      en: 'Widescreen evening reception portrait framed by crimson floral arches and gold accents.',
+      bn: 'লাল গোলাপের তোরণ ও বেগুনি বেনারসিতে রিসেপশন সন্ধ্যার অভিজাত পোর্ট্রেট।',
     },
     image: STUDIO_MEDIA.royalReception,
     aspect: 'wide',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'sample-traditional-blessing',
-    title: { en: 'Heirloom Rituals & Silk', bn: 'ঐতিহ্যবাহী আচার ও রেশমি সাজ' },
-    category: 'traditional-wedding',
-    categoryLabel: { en: 'Traditional Wedding', bn: 'ঐতিহ্যবাহী বিবাহ' },
-    location: { en: 'Editorial Sample · West Bengal', bn: 'স্যাম্পল ভিজ্যুয়াল · পশ্চিমবঙ্গ' },
-    caption: {
-      en: 'Classic traditional wedding study honoring multi-generational customs and ceremonial dignity.',
-      bn: 'প্রজন্মের ঐতিহ্য ও শাস্ত্রীয় মর্যাদা তুলে ধরা ঐতিহ্যবাহী বিবাহের স্যাম্পল ছবি।',
-    },
-    image: STUDIO_MEDIA.hinduRitual,
-    aspect: 'standard',
-    objectPosition: 'object-left',
-  },
-  {
-    id: 'sample-candid-joy',
-    title: { en: 'Unscripted Moments of Joy', bn: 'অকৃত্রিম আনন্দের মুহূর্ত' },
-    category: 'candid-moments',
-    categoryLabel: { en: 'Candid Moments', bn: 'ক্যান্ডিড মুহূর্ত' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
-    caption: {
-      en: 'Spontaneous, unposed happiness captured in natural daylight amidst showering floral petals.',
-      bn: 'প্রাকৃতিক আলো ও পুষ্পবৃষ্টির মাঝে ধরা অকৃত্রিম হাসির ক্যান্ডিড স্যাম্পল ছবি।',
-    },
-    image: STUDIO_MEDIA.haldiMehendi,
-    aspect: 'tall',
-    objectPosition: 'object-center',
-  },
-  {
-    id: 'sample-couple-silhouette',
-    title: { en: 'A Quiet Glance Together', bn: 'নীরব ভালোবাসার দৃষ্টি' },
-    category: 'bride-groom-portraits',
-    categoryLabel: { en: 'Bride & Groom Portraits', bn: 'বর ও কনের পোর্ট্রেট' },
-    location: { en: 'Editorial Sample · Kolkata', bn: 'স্যাম্পল ভিজ্যুয়াল · কলকাতা' },
-    caption: {
-      en: 'Editorial couple portrait balancing grand architectural heritage with tender human closeness.',
-      bn: 'ঐতিহ্যবাহী স্থাপত্যের মাঝে বর ও কনের আন্তরিক নৈকট্যের স্যাম্পল পোর্ট্রেট।',
-    },
-    image: STUDIO_MEDIA.heroWedding,
-    aspect: 'standard',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_22%]',
   },
 ];
 
@@ -672,7 +631,7 @@ export const WEDDING_FILMS: FilmItem[] = [
   {
     id: 'wedding-highlights',
     category: { en: 'Wedding Highlights', bn: 'ওয়েডিং হাইলাইটস' },
-    title: { en: 'Crimson & Candlelight — A Bengali Wedding Highlight', bn: 'লাল বেনারসি ও সোনালি আলো — বিবাহ হাইলাইট' },
+    title: { en: 'Golden Lights & Sacred Vows — A Bengali Wedding Highlight', bn: 'সোনালি আলো ও পবিত্র শপথ — বিবাহ হাইলাইট' },
     duration: '03:45',
     description: {
       en: 'An evocative highlight reel weaving together bridal poise, sacred uludhwani rituals, and joyous family celebrations.',
@@ -681,24 +640,24 @@ export const WEDDING_FILMS: FilmItem[] = [
     poster: STUDIO_MEDIA.heroWedding,
     frames: [
       {
-        image: STUDIO_MEDIA.bridalPortrait,
+        image: STUDIO_MEDIA.bridalWide,
         subtitle: {
-          en: 'Chapter I — Quiet anticipation in Banarasi crimson and chandan.',
-          bn: 'অধ্যায় ১ — লাল বেনারসি ও চন্দনের সাজে নীরব প্রতীক্ষা।',
+          en: 'Chapter I — Quiet radiance in crimson Banarasi silk and chandan.',
+          bn: 'অধ্যায় ১ — লাল বেনারসি ও চন্দনের সাজে শুভ সিঁদুরদানের মুহূর্ত।',
         },
       },
       {
         image: STUDIO_MEDIA.hinduRitual,
         subtitle: {
-          en: 'Chapter II — Sacred vows illuminated by the ceremonial fire.',
-          bn: 'অধ্যায় ২ — হোমাগ্নির পবিত্র আলোয় জীবনের শপথ।',
+          en: 'Chapter II — Sacred Gatchhora vows celebrated with warm smiles.',
+          bn: 'অধ্যায় ২ — পবিত্র গাঁটছড়া বাঁধনে জীবনের চিরন্তন শপথ।',
         },
       },
       {
         image: STUDIO_MEDIA.heroWedding,
         subtitle: {
-          en: 'Chapter III — Stepping into forever beneath heritage arches.',
-          bn: 'অধ্যায় ৩ — ঐতিহ্যবাহী প্রাঙ্গণে চিরন্তন পথচলার সূচনা।',
+          en: 'Chapter III — Evening celebration beneath cascading golden fairy lights.',
+          bn: 'অধ্যায় ৩ — সোনালি আলোর নিচে নবদম্পতির প্রাণবন্ত রিসেপশন সন্ধ্যা।',
         },
       },
     ],
@@ -712,27 +671,27 @@ export const WEDDING_FILMS: FilmItem[] = [
       en: 'A deeply personal feature narrative blending natural ceremony vows, elder blessings, and atmospheric cinema pacing.',
       bn: 'বিয়ের মন্ত্র, গুরুজনদের আশীর্বাদ ও হৃদয়ছোঁয়া গল্পে সাজানো পূর্ণদৈর্ঘ্য সিনেম্যাটিক বিবাহ চলচ্চিত্র।',
     },
-    poster: STUDIO_MEDIA.hinduRitual,
+    poster: STUDIO_MEDIA.weddingAisleWide,
     frames: [
       {
-        image: STUDIO_MEDIA.haldiMehendi,
+        image: STUDIO_MEDIA.weddingAisleWide,
         subtitle: {
-          en: 'Morning sunlit rituals filled with marigold petals and laughter.',
-          bn: 'সকালের রোদে গাঁদা ফুল ও গায়ে হলুদের প্রাণবন্ত আনন্দ।',
+          en: 'Walking together beneath crimson lights and glowing chandeliers.',
+          bn: 'লাল পর্দা ও ঝাড়বাতির আলোয় একসাথে নতুন জীবনের পথে।',
         },
       },
       {
         image: STUDIO_MEDIA.hinduRitual,
         subtitle: {
-          en: 'Every mantra, glance, and joining of hands preserved in rich detail.',
-          bn: 'প্রতিটি মন্ত্র, চোখের ভাষা এবং হাতের বন্ধন নিখুঁতভাবে সংরক্ষিত।',
+          en: 'Every ritual, glance, and joining of hands preserved in authentic detail.',
+          bn: 'প্রতিটি আচার, চোখের ভাষা এবং হাতের বন্ধন নিখুঁতভাবে সংরক্ষিত।',
         },
       },
       {
         image: STUDIO_MEDIA.royalReception,
         subtitle: {
-          en: 'Closing the celebrations under a canopy of golden reception lights.',
-          bn: 'রিসেপশনের সোনালি আলোর নিচে উদযাপনের অভিজাত সমাপ্তি।',
+          en: 'Closing the celebrations in royal purple Banarasi and crimson florals.',
+          bn: 'রিসেপশনের রাজকীয় আলোকসজ্জায় উদযাপনের অভিজাত সমাপ্তি।',
         },
       },
     ],
@@ -740,26 +699,26 @@ export const WEDDING_FILMS: FilmItem[] = [
   {
     id: 'pre-wedding-films',
     category: { en: 'Pre-Wedding Films', bn: 'প্রি-ওয়েডিং ফিল্ম' },
-    title: { en: 'Golden Hour in Kolkata — Pre-Wedding Motion Story', bn: 'কলকাতার সোনালি বিকেল — প্রি-ওয়েডিং ফিল্ম' },
+    title: { en: 'Golden Hour Together — Pre-Wedding Motion Story', bn: 'গোধূলির সোনালি বিকেল — প্রি-ওয়েডিং ফিল্ম' },
     duration: '04:10',
     description: {
-      en: 'Poetic slow-motion visuals across heritage architecture and riverside twilight capturing your story before the wedding day.',
-      bn: 'ঐতিহ্যবাহী স্থাপত্য ও নদীর তীরের গোধূলিতে আপনাদের ভালোবাসার কাব্যিক প্রি-ওয়েডিং ফিল্ম।',
+      en: 'Poetic slow-motion visuals across sunlit gardens and breezy waterfronts capturing your story before the wedding day.',
+      bn: 'সবুজ উদ্যান ও নদীর তীরের গোধূলিতে আপনাদের ভালোবাসার কাব্যিক প্রি-ওয়েডিং ফিল্ম।',
     },
     poster: STUDIO_MEDIA.preWeddingKolkata,
     frames: [
       {
         image: STUDIO_MEDIA.preWeddingKolkata,
         subtitle: {
-          en: 'Amber sunlight pouring through timeless Kolkata colonnades.',
-          bn: 'কলকাতার প্রাচীন খিলান বেয়ে নেমে আসা সোনালি বিকেলের রোদ।',
+          en: 'Warm sunset light glowing softly between two silhouettes.',
+          bn: 'অস্তগামী সূর্যের সোনালি আলোয় দুটি হৃদয়ের নীরব স্পর্শ।',
         },
       },
       {
-        image: STUDIO_MEDIA.bridalPortrait,
+        image: STUDIO_MEDIA.coupleWaterfront,
         subtitle: {
-          en: 'Intimate pauses, gentle smiles, and effortless natural movement.',
-          bn: 'স্নিগ্ধ হাসি, অন্তরঙ্গ চাহনি ও স্বাভাবিক ভালোবাসার অভিব্যক্তি।',
+          en: 'Effortless laughter and quiet companionship by the water.',
+          bn: 'জলাশয়ের ধারে অকৃত্রিম হাসি ও ভালোবাসার স্বাভাবিক অভিব্যক্তি।',
         },
       },
     ],
@@ -778,12 +737,12 @@ export const WEDDING_FILMS: FilmItem[] = [
       {
         image: STUDIO_MEDIA.royalReception,
         subtitle: {
-          en: 'Celebrating togetherness surrounded by family and warm candlelight.',
+          en: 'Celebrating togetherness framed by crimson blooms and warm gold.',
           bn: 'পরিবার ও আলোর উষ্ণতায় ভালোবাসার নতুন অধ্যায়ের উদযাপন।',
         },
       },
       {
-        image: STUDIO_MEDIA.preWeddingKolkata,
+        image: STUDIO_MEDIA.anniversaryCouple,
         subtitle: {
           en: 'Honest voices, tender glances, and memories crafted to last forever.',
           bn: 'সত্যিকারের অনুভূতি ও চিরস্থায়ী স্মৃতির মেলবন্ধন।',
@@ -800,17 +759,17 @@ export const WEDDING_FILMS: FilmItem[] = [
       en: 'A crisp, rhythmically edited first look designed to relive the magic of your celebration and share with loved ones.',
       bn: 'প্রিয়জনদের সাথে বিয়ের জাদুকরী মুহূর্ত ভাগ করে নেওয়ার জন্য নির্মিত সংক্ষিপ্ত ও অভিজাত ওয়েডিং টিজার।',
     },
-    poster: STUDIO_MEDIA.haldiMehendi,
+    poster: STUDIO_MEDIA.candidFairyLight,
     frames: [
       {
-        image: STUDIO_MEDIA.haldiMehendi,
+        image: STUDIO_MEDIA.candidFairyLight,
         subtitle: {
-          en: 'Bursting with color, music, and uncontainable joy.',
-          bn: 'রঙ, সুর ও অকৃত্রিম আনন্দে ভরপুর প্রতিটি দৃশ্য।',
+          en: 'Unscripted laughter and sparkling fairy lights in every beat.',
+          bn: 'রঙ, সুর ও অকৃত্রিম হাসিতে ভরপুর প্রতিটি সিনেম্যাটিক দৃশ্য।',
         },
       },
       {
-        image: STUDIO_MEDIA.heroWedding,
+        image: STUDIO_MEDIA.engagementCouple,
         subtitle: {
           en: 'Timeless frames crafted for you to relive again and again.',
           bn: 'বারবার ফিরে দেখার মতো চিরন্তন সিনেম্যাটিক মুহূর্ত।',

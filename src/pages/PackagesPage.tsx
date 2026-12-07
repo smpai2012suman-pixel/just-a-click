@@ -21,7 +21,7 @@ export function PackagesPage() {
             : 'Essential, Premium, and Luxury Cinematic collections tailored personally around your ceremonies, days of celebration, and visual goals.'
         }
         image={STUDIO_MEDIA.preWeddingKolkata}
-        imageAlt="Golden hour Kolkata heritage couple portrait — editorial visual sample"
+        imageAlt="Couple touching foreheads at golden sunset during an outdoor pre-wedding session"
       />
 
       <PackagesShowcase showHeader={false} />

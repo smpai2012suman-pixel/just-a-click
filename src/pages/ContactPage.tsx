@@ -20,8 +20,8 @@ export function ContactPage() {
             ? 'বিবেকানন্দ পল্লী, রবীন্দ্রনগর, দমদম ক্যান্টনমেন্ট, কলকাতা — ৭০০০৬৫। সরাসরি কল, হোয়াটসঅ্যাপ, ডিজিটাল বিজনেস কার্ড বা বুকিং ফর্মের মাধ্যমে যোগাযোগ করুন।'
             : 'Vivekananda Pally, Rabindra Nagar, Dum Dum Cantonment, Kolkata — 700065. Connect directly via phone, WhatsApp, email, Google Maps, or our Digital Business Card.'
         }
-        image={STUDIO_MEDIA.bridalPortrait}
-        imageAlt="Just A Click Photography & Wedding Studio Contact"
+        image={STUDIO_MEDIA.bridalWide}
+        imageAlt="Bengali bride in crimson veil, chandan art, and gold jewellery during Sindoor Daan"
       />
 
       <ContactSection showHeader={false} />

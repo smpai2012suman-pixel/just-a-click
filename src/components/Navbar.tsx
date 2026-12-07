@@ -5,6 +5,7 @@ import { NAV_ITEMS, UI_COPY } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
 import { useWelcomeAudio } from '../context/AudioContext';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp';
+import { PhotographerMascot } from './PhotographerMascot';
 
 export function Navbar() {
   const { lang, setLang, t } = useLanguage();
@@ -45,13 +46,23 @@ export function Navbar() {
           : 'bg-gradient-to-b from-[#090909]/85 to-transparent border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-14 md:h-20 max-w-7xl items-center justify-between gap-4 lg:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      {/* Subtle Champagne-Gold Light Sweep Across Navbar (Pointer-Events-None, Zero Layout Shift) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="navbar-gold-sweep-beam absolute inset-y-0 left-0 w-44 sm:w-64" />
+        <div className="navbar-gold-edge-beam absolute bottom-0 left-0 h-px w-48 sm:w-72" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex h-14 md:h-20 max-w-7xl items-center justify-between gap-3 lg:gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Zone 1: Photographer Mascot + Single-line Brand Wordmark */}
         <Link
           to="/"
-          className="font-serif-luxury text-lg sm:text-xl font-medium tracking-[0.18em] text-[#F8F5EF] hover:text-[#D6B77A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-serif-luxury text-base sm:text-xl font-medium tracking-[0.16em] sm:tracking-[0.18em] text-[#F8F5EF] hover:text-[#D6B77A] transition-colors whitespace-nowrap shrink-0"
         >
-          JUST A CLICK
+          <PhotographerMascot />
+          <span>JUST A CLICK</span>
         </Link>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}

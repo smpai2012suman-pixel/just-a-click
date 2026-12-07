@@ -18,8 +18,8 @@ export function Booking2027Banner() {
       <div className="absolute inset-0 overflow-hidden">
         <ResilientImage
           src={STUDIO_MEDIA.preWeddingKolkata}
-          alt="Golden hour Kolkata heritage arches pre-wedding editorial sample"
-          className="h-full w-full object-cover object-center opacity-45 animate-ken-burns"
+          alt="Romantic couple touching foreheads outdoors during golden sunset pre-wedding photoshoot"
+          className="h-full w-full object-cover object-[50%_35%] opacity-45 animate-ken-burns"
         />
         <div
           className="absolute inset-0 bg-gradient-to-r from-[#090909]/95 via-[#090909]/80 to-[#090909]/85"

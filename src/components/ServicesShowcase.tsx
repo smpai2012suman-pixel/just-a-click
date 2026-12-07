@@ -17,6 +17,109 @@ interface ServicesShowcaseProps {
   showHeader?: boolean;
 }
 
+function ServiceSpecialtyGraphic({
+  type,
+  lang,
+}: {
+  type: 'drone' | 'album';
+  lang: 'en' | 'bn';
+}) {
+  if (type === 'drone') {
+    return (
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#171511] via-[#101010] to-[#090909] p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-4 border border-[#D6B77A]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-40 w-40 rounded-full bg-[#D6B77A]/8 blur-2xl"
+        />
+        {/* Precision Aerial Drone & Viewfinder SVG Emblem */}
+        <svg
+          viewBox="0 0 180 110"
+          className="relative z-10 h-24 w-40 text-[#D6B77A] transition-transform duration-500 group-hover:scale-105"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Subtle Aerial Horizon Arcs */}
+          <path
+            d="M20 90 Q90 66 160 90"
+            stroke="#D6B77A"
+            strokeOpacity="0.24"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+          />
+          {/* Rotors */}
+          <ellipse cx="36" cy="36" rx="22" ry="5" stroke="#E6CB96" strokeWidth="1.2" strokeOpacity="0.8" />
+          <ellipse cx="144" cy="36" rx="22" ry="5" stroke="#E6CB96" strokeWidth="1.2" strokeOpacity="0.8" />
+          {/* Arms */}
+          <path d="M36 38 L70 50 M144 38 L110 50" stroke="#D6B77A" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Central Cinema Chassis */}
+          <rect x="66" y="42" width="48" height="16" rx="5" fill="#171717" stroke="#D6B77A" strokeWidth="1.4" />
+          {/* Gimbal & Lens */}
+          <path d="M84 58 L84 65 M96 58 L96 65" stroke="#D6B77A" strokeWidth="1.2" />
+          <circle cx="90" cy="70" r="8" fill="#0D0D0D" stroke="#E6CB96" strokeWidth="1.4" />
+          <circle cx="90" cy="70" r="3.2" fill="#D6B77A" fillOpacity="0.85" />
+          {/* Viewfinder Corner Marks */}
+          <path d="M18 22 H28 M18 22 V32" stroke="#D6B77A" strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M162 22 H152 M162 22 V32" stroke="#D6B77A" strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M18 94 H28 M18 94 V84" stroke="#D6B77A" strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M162 94 H152 M162 94 V84" stroke="#D6B77A" strokeOpacity="0.55" strokeWidth="1.2" />
+        </svg>
+        <p className="relative z-10 mt-2 text-[10px] font-medium tracking-[0.26em] text-[#D6B77A]/85 uppercase">
+          {lang === 'bn' ? 'সিনেম্যাটিক এরিয়াল দৃশ্য' : '4K Aerial Cinema Perspective'}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#191611] via-[#11100E] to-[#090909] p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 border border-[#D6B77A]/20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-40 w-40 rounded-full bg-[#D6B77A]/8 blur-2xl"
+      />
+      {/* Heirloom Layflat Wedding Album Spread SVG Emblem */}
+      <svg
+        viewBox="0 0 180 110"
+        className="relative z-10 h-24 w-40 text-[#D6B77A] transition-transform duration-500 group-hover:scale-105"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Left & Right Layflat Pages */}
+        <path
+          d="M24 24 H84 C88 24 90 26 90 30 V86 C90 83 88 81 84 81 H24 V24 Z"
+          fill="#151412"
+          stroke="#D6B77A"
+          strokeWidth="1.3"
+        />
+        <path
+          d="M156 24 H96 C92 24 90 26 90 30 V86 C90 83 92 81 96 81 H156 V24 Z"
+          fill="#181613"
+          stroke="#D6B77A"
+          strokeWidth="1.3"
+        />
+        {/* Editorial Framed Photo Spread Inside Album */}
+        <rect x="33" y="33" width="44" height="34" stroke="#E6CB96" strokeOpacity="0.65" strokeWidth="1" />
+        <line x1="33" y1="73" x2="64" y2="73" stroke="#D6B77A" strokeOpacity="0.55" strokeWidth="1" />
+        <rect x="103" y="33" width="20" height="24" stroke="#E6CB96" strokeOpacity="0.55" strokeWidth="1" />
+        <rect x="127" y="33" width="20" height="24" stroke="#E6CB96" strokeOpacity="0.55" strokeWidth="1" />
+        <rect x="103" y="61" width="44" height="12" stroke="#D6B77A" strokeOpacity="0.45" strokeWidth="1" />
+        {/* Center Spine Gold Highlight */}
+        <line x1="90" y1="26" x2="90" y2="88" stroke="#E6CB96" strokeWidth="1.4" />
+      </svg>
+      <p className="relative z-10 mt-2 text-[10px] font-medium tracking-[0.26em] text-[#D6B77A]/85 uppercase">
+        {lang === 'bn' ? 'হ্যান্ডক্রাফটেড ওয়েডিং অ্যালবাম' : 'Bespoke Heirloom Album Craft'}
+      </p>
+    </div>
+  );
+}
+
 export function ServicesShowcase({
   compactHome = false,
   showHeader = true,
@@ -64,8 +167,8 @@ export function ServicesShowcase({
             />
             <p className="text-xs text-[#B9B2A5] lg:max-w-xs lg:text-right">
               {lang === 'bn'
-                ? 'প্রদর্শিত ছবিগুলো শৈল্পিক নমুনা ভিজ্যুয়াল।'
-                : 'Service imagery shown uses curated editorial wedding visual samples.'}
+                ? 'আমাদের স্টুডিওর বাস্তব ক্লায়েন্ট ফটোগ্রাফি সমৃদ্ধ পরিষেবা তালিকা।'
+                : 'Featuring real client photography captured by JUST A CLICK Studio.'}
             </p>
           </div>
         )}
@@ -105,18 +208,27 @@ export function ServicesShowcase({
               className="group flex flex-col border border-[#D6B77A]/15 bg-[#121212] transition-colors duration-200 hover:border-[#D6B77A]/45"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-[#171717]">
-                <ResilientImage
-                  src={service.image}
-                  alt={t(service.alt)}
-                  fallbackTitle={t(service.title)}
-                  className={`h-full w-full object-cover ${
-                    service.imagePosition || 'object-center'
-                  } transition-transform duration-700 ease-out group-hover:scale-105`}
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#090909]/80 via-[#090909]/15 to-transparent"
-                  aria-hidden="true"
-                />
+                {service.visualTreatment ? (
+                  <ServiceSpecialtyGraphic
+                    type={service.visualTreatment}
+                    lang={lang}
+                  />
+                ) : (
+                  <>
+                    <ResilientImage
+                      src={service.image}
+                      alt={t(service.alt)}
+                      fallbackTitle={t(service.title)}
+                      className={`h-full w-full object-cover ${
+                        service.imagePosition || 'object-center'
+                      } transition-transform duration-700 ease-out group-hover:scale-105`}
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-[#090909]/80 via-[#090909]/15 to-transparent"
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
                 <span className="absolute bottom-3 left-4 font-serif-luxury text-sm tracking-widest text-[#D6B77A] tabular-nums">
                   {service.number}.
                 </span>
@@ -207,21 +319,30 @@ export function ServicesShowcase({
               </button>
 
               <div className="relative aspect-[16/9] bg-[#171717]">
-                <ResilientImage
-                  src={selectedService.image}
-                  alt={t(selectedService.alt)}
-                  className={`h-full w-full object-cover ${
-                    selectedService.imagePosition || 'object-center'
-                  }`}
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/25 to-transparent"
-                  aria-hidden="true"
-                />
+                {selectedService.visualTreatment ? (
+                  <ServiceSpecialtyGraphic
+                    type={selectedService.visualTreatment}
+                    lang={lang}
+                  />
+                ) : (
+                  <>
+                    <ResilientImage
+                      src={selectedService.image}
+                      alt={t(selectedService.alt)}
+                      className={`h-full w-full object-cover ${
+                        selectedService.imagePosition || 'object-center'
+                      }`}
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/25 to-transparent"
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
                 <p className="absolute bottom-3 left-6 text-[11px] tracking-[0.18em] text-[#D6B77A] uppercase">
                   {lang === 'bn'
-                    ? `পরিষেবা ${selectedService.number} · স্যাম্পল ভিজ্যুয়াল`
-                    : `Service ${selectedService.number} · Editorial Sample Visual`}
+                    ? `পরিষেবা ${selectedService.number} · জাস্ট আ ক্লিক স্টুডিও`
+                    : `Service ${selectedService.number} · JUST A CLICK Studio`}
                 </p>
               </div>
 

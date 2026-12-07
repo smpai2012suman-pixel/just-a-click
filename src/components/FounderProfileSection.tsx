@@ -1,10 +1,15 @@
-import { Camera, Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
+import { Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  OWNER_PORTRAIT_OPTIMIZED_URL,
+  OWNER_PORTRAIT_URL,
+} from '../data/media';
 import {
   STUDIO_INFO,
   buildWhatsAppUrl,
   WHATSAPP_MESSAGES,
 } from '../utils/whatsapp';
+import { ResilientImage } from './ResilientImage';
 
 export function FounderProfileSection() {
   const { lang } = useLanguage();
@@ -13,55 +18,40 @@ export function FounderProfileSection() {
     <section className="py-20 sm:py-28 bg-[#0E0E0E] border-y border-[#D6B77A]/15">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          {/* Honest Studio Owner Portrait Slot (No Fake/Generated Person Image) */}
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] w-full max-w-md mx-auto border border-[#D6B77A]/35 bg-gradient-to-b from-[#171511] via-[#101010] to-[#0A0A0A] p-6 flex flex-col items-center justify-center text-center">
-              {/* Subtle Gold Architectural Frame */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 border border-[#D6B77A]/18"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-4 left-4 h-4 w-4 border-t border-l border-[#D6B77A]/65"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-4 right-4 h-4 w-4 border-t border-r border-[#D6B77A]/65"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 left-4 h-4 w-4 border-b border-l border-[#D6B77A]/65"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 border-b border-r border-[#D6B77A]/65"
-              />
-
-              <div className="relative z-10 flex h-20 w-20 items-center justify-center border border-[#D6B77A]/40 bg-[#090909]/80 text-[#D6B77A]">
-                <Camera className="h-8 w-8" aria-hidden="true" />
+          {/* Verified Studio Owner Portrait (Natural Proportions, Face & DSLR Clearly Visible) */}
+          <div className="lg:col-span-5 flex justify-center">
+            <figure className="relative w-full max-w-[340px]">
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-[#D6B77A]/60 bg-[#141414] shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                <ResilientImage
+                  src={OWNER_PORTRAIT_OPTIMIZED_URL}
+                  fallbackSrc={OWNER_PORTRAIT_URL}
+                  alt={
+                    lang === 'bn'
+                      ? 'সুরজিৎ দত্ত — জাস্ট আ ক্লিক ফটোগ্রাফি অ্যান্ড ওয়েডিং স্টুডিওর প্রতিষ্ঠাতা ও স্বত্বাধিকারী ক্যামেরা হাতে'
+                      : 'Surajit Dutta — Founder and Studio Owner of JUST A CLICK Photography & Wedding Studio holding his DSLR camera'
+                  }
+                  fallbackTitle={STUDIO_INFO.ownerNameEn}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-[#D6B77A]/25"
+                />
               </div>
 
-              <p className="relative z-10 mt-6 font-serif-luxury text-2xl font-medium text-[#F8F5EF]">
-                {lang === 'bn'
-                  ? STUDIO_INFO.ownerNameBn
-                  : STUDIO_INFO.ownerNameEn}
-              </p>
-
-              <p className="relative z-10 mt-1.5 text-xs tracking-[0.2em] text-[#D6B77A] uppercase">
-                {lang === 'bn'
-                  ? 'প্রতিষ্ঠাতা ও স্টুডিও স্বত্বাধিকারী'
-                  : 'Founder & Studio Owner'}
-              </p>
-
-              <div className="relative z-10 mt-6 max-w-xs border border-[#D6B77A]/20 bg-[#090909]/75 px-4 py-3">
-                <p className="text-[11px] leading-relaxed text-[#B9B2A5]">
+              <figcaption className="mt-4 text-center">
+                <p className="font-serif-luxury text-lg font-medium text-[#F8F5EF]">
                   {lang === 'bn'
-                    ? 'স্বত্বাধিকারীর পোর্ট্রেট স্লট — স্টুডিও মালিক সুরজিৎ দত্তের আসল ছবি এখানে যুক্ত করার জন্য সংরক্ষিত।'
-                    : 'Owner Portrait Slot — Reserved for uploading the actual portrait photograph of Surajit Dutta.'}
+                    ? STUDIO_INFO.ownerNameBn
+                    : STUDIO_INFO.ownerNameEn}
                 </p>
-              </div>
-            </div>
+                <p className="mt-0.5 text-[11px] tracking-[0.2em] text-[#D6B77A] uppercase">
+                  {lang === 'bn'
+                    ? 'প্রতিষ্ঠাতা ও প্রধান ফটোগ্রাফার'
+                    : 'Founder & Lead Photographer'}
+                </p>
+              </figcaption>
+            </figure>
           </div>
 
           {/* Verified Founder & Studio Ownership Details */}

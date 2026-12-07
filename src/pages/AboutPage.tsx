@@ -60,7 +60,7 @@ export function AboutPage() {
             : 'Just A Click Photography & Wedding Studio in Kolkata — dedicated to preserving the genuine emotion, grace, and heritage of every wedding celebration.'
         }
         image={STUDIO_MEDIA.hinduRitual}
-        imageAlt="Sacred Bengali Hindu wedding ritual by glowing fire — editorial visual sample"
+        imageAlt="Bengali bride and groom smiling while lifting their sacred Gatchhora knot during their wedding ceremony"
       />
 
       <AboutSection showReadMore={false} />

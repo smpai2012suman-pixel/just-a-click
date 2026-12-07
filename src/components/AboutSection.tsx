@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { STUDIO_MEDIA } from '../data/media';
+import {
+  OWNER_PORTRAIT_OPTIMIZED_URL,
+  OWNER_PORTRAIT_URL,
+  STUDIO_MEDIA,
+} from '../data/media';
 import { UI_COPY } from '../data/studioContent';
+import { STUDIO_INFO } from '../utils/whatsapp';
 import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 import { SectionHeader } from './SectionHeader';
@@ -37,7 +42,7 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
     <section className="py-20 sm:py-28 bg-[#0D0D0D] border-b border-[#D6B77A]/12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-stretch">
-          {/* Editorial Fine-Art Portrait Column */}
+          {/* Authentic Bengali Bridal Portrait Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +52,7 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
           >
             <ResilientImage
               src={STUDIO_MEDIA.bridalPortrait}
-              alt="Fine-art Bengali bride portrait in crimson Banarasi silk — editorial visual sample"
+              alt="Smiling Bengali bride in shola mukut and chandan art during sacred Sindoor Daan captured by Just A Click Studio"
               className="h-full w-full object-cover object-top"
             />
             <div
@@ -56,8 +61,8 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
             />
             <p className="absolute bottom-4 left-5 right-5 text-[11px] tracking-[0.16em] text-[#D6B77A]/90 uppercase">
               {lang === 'bn'
-                ? 'বাঙালি বিবাহের নান্দনিকতা · স্যাম্পল ভিজ্যুয়াল'
-                : 'Bengali Bridal Aesthetics · Editorial Sample'}
+                ? 'শুভ সিঁদুরদান · জাস্ট আ ক্লিক স্টুডিও, কলকাতা'
+                : 'Bengali Bridal Ritual · JUST A CLICK Studio, Kolkata'}
             </p>
           </motion.div>
 
@@ -109,7 +114,40 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
               )}
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 pt-6 border-t border-[#D6B77A]/15">
+            {/* Compact Studio Owner Portrait Introduction Strip */}
+            <div className="mt-7 flex items-center gap-4 border border-[#D6B77A]/22 bg-[#131210] p-3.5 sm:p-4">
+              <div className="h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-[#D6B77A]/60 bg-[#171717] shadow-md">
+                <ResilientImage
+                  src={OWNER_PORTRAIT_OPTIMIZED_URL}
+                  fallbackSrc={OWNER_PORTRAIT_URL}
+                  alt={
+                    lang === 'bn'
+                      ? 'সুরজিৎ দত্ত — স্টুডিও স্বত্বাধিকারী'
+                      : 'Surajit Dutta — Founder and Studio Owner'
+                  }
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-medium tracking-[0.22em] text-[#D6B77A] uppercase">
+                  {lang === 'bn'
+                    ? 'প্রতিষ্ঠাতা ও স্বত্বাধিকারী'
+                    : 'Founder & Studio Owner'}
+                </p>
+                <p className="mt-0.5 font-serif-luxury text-lg font-medium text-[#F8F5EF]">
+                  {lang === 'bn'
+                    ? STUDIO_INFO.ownerNameBn
+                    : STUDIO_INFO.ownerNameEn}
+                </p>
+                <p className="mt-0.5 text-xs text-[#B9B2A5]">
+                  {lang === 'bn'
+                    ? 'দমদম ক্যান্টনমেন্ট, কলকাতা — ৭০০০৬৫'
+                    : 'Dum Dum Cantonment, Kolkata — 700065'}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 pt-6 border-t border-[#D6B77A]/15">
               {pillars.map((item, idx) => (
                 <div key={item} className="flex items-baseline gap-2.5 text-sm text-[#F8F5EF]/90">
                   <span className="font-serif-luxury text-xs text-[#D6B77A] tabular-nums">

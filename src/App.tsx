@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { AudioProvider } from './context/AudioContext';
+import { CinematicCameraLoader } from './components/CinematicCameraLoader';
 import { CinematicIntro } from './components/CinematicIntro';
 import { DslrCameraCursor } from './components/DslrCameraCursor';
 import { Layout } from './components/Layout';
@@ -52,6 +53,7 @@ export default function App() {
         <AudioProvider>
           <BrowserRouter>
             <DslrCameraCursor />
+            <CinematicCameraLoader />
             <CinematicIntro isOpen={introOpen} onEnter={handleEnterWebsite} />
 
             <Layout onReplayIntro={handleReplayIntro}>

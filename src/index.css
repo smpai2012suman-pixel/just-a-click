@@ -603,4 +603,201 @@ html.dslr-cursor-active textarea {
   animation: lightboxShutterFlash 165ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ==========================================================================
+   Navbar Champagne-Gold Light Sweep, Mascot Flash & Camera Aperture Loader
+   ========================================================================== */
 
+@keyframes navbarGoldSweep {
+  0%,
+  78% {
+    opacity: 0;
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  83% {
+    opacity: 0.9;
+  }
+  96% {
+    opacity: 0.75;
+    transform: translate3d(580%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(640%, 0, 0) skewX(-22deg);
+  }
+}
+
+.navbar-gold-sweep-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 183, 122, 0.04) 26%,
+    rgba(230, 203, 150, 0.15) 50%,
+    rgba(214, 183, 122, 0.04) 74%,
+    transparent 100%
+  );
+  animation: navbarGoldSweep 9.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.navbar-gold-edge-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 183, 122, 0.25) 25%,
+    rgba(255, 244, 214, 0.85) 50%,
+    rgba(214, 183, 122, 0.25) 75%,
+    transparent 100%
+  );
+  animation: navbarGoldSweep 9.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle Occasional Photographer Mascot Camera Click & Lens Flash */
+@keyframes mascotCameraClick {
+  0%,
+  84%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  87% {
+    transform: translate3d(0, 0.9px, 0);
+  }
+  90% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mascotLensFlash {
+  0%,
+  85%,
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  88% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+  92% {
+    opacity: 0.2;
+    transform: scale(1.25);
+  }
+}
+
+.jac-mascot-camera {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotCameraClick 6.8s ease-in-out infinite;
+}
+
+.jac-mascot-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: mascotLensFlash 6.8s ease-out infinite;
+}
+
+/* Initial Cinematic Camera Aperture Loader */
+@keyframes cameraLoaderBeam {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(420%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes cameraLoaderRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(120deg);
+  }
+}
+
+@keyframes cameraLoaderBlades {
+  0% {
+    transform: rotate(0deg) scale(1.06);
+  }
+  45% {
+    transform: rotate(28deg) scale(0.84);
+  }
+  100% {
+    transform: rotate(52deg) scale(1.12);
+  }
+}
+
+@keyframes cameraLoaderShutterFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.camera-loader-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 183, 122, 0.05) 28%,
+    rgba(230, 203, 150, 0.2) 50%,
+    rgba(214, 183, 122, 0.05) 72%,
+    transparent 100%
+  );
+  animation: cameraLoaderBeam 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.camera-loader-outer-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cameraLoaderRingSpin 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.camera-loader-blades {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cameraLoaderBlades 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.camera-loader-shutter-flash {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 245, 239, 0.55) 45%,
+    rgba(214, 183, 122, 0.16) 100%
+  );
+  animation: cameraLoaderShutterFlash 175ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-gold-sweep-beam,
+  .navbar-gold-edge-beam,
+  .jac-mascot-camera,
+  .jac-mascot-flash,
+  .camera-loader-beam,
+  .camera-loader-outer-ring,
+  .camera-loader-blades,
+  .camera-loader-shutter-flash {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .jac-mascot-camera {
+    opacity: 1 !important;
+  }
+}

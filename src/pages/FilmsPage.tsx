@@ -20,7 +20,7 @@ export function FilmsPage() {
             : 'Discover our five signature wedding film formats—Wedding Highlights, Cinematic Wedding Films, Pre-Wedding Films, Couple Stories, and Wedding Teasers.'
         }
         image={STUDIO_MEDIA.royalReception}
-        imageAlt="Luxury Indian wedding reception film frame beneath golden lights — editorial sample"
+        imageAlt="Bengali reception couple embracing in royal purple Banarasi and crimson velvet stole before floral arch"
       />
 
       <CinematicFilmsShowcase showHeader={false} />

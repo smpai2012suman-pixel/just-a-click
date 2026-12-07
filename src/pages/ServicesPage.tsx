@@ -19,8 +19,8 @@ export function ServicesPage() {
             ? 'বিবাহ ফটোগ্রাফি, সিনেম্যাটোগ্রাফি, প্রি-ওয়েডিং, গায়ে হলুদ, মেহেন্দি, রিসেপশন থেকে পারিবারিক অনুষ্ঠান ও অ্যালবাম—সকল ১৮টি পরিষেবা এক জায়গায়।'
             : 'Explore all 18 bespoke photography, cinematography, aerial drone, portrait, and heirloom album services offered across Kolkata and West Bengal.'
         }
-        image={STUDIO_MEDIA.haldiMehendi}
-        imageAlt="Joyful Indian Haldi and Mehendi celebration — editorial visual sample"
+        image={STUDIO_MEDIA.weddingAisleWide}
+        imageAlt="Bengali newlywed couple walking beneath crimson wedding drapes and chandeliers"
       />
 
       <ServicesShowcase compactHome={false} showHeader={false} />

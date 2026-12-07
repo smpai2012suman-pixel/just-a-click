@@ -51,9 +51,11 @@ export function HomePage() {
         <div className="absolute inset-0 overflow-hidden">
           <ResilientImage
             src={STUDIO_MEDIA.heroWedding}
-            alt="Luxury Bengali wedding couple standing together beneath heritage chandeliers in Kolkata — editorial sample"
+            fallbackSrc={STUDIO_MEDIA.heroWeddingFallback}
+            alt="Bengali wedding reception couple smiling beneath cascading golden fairy lights reflecting over water"
             loading="eager"
-            className={`h-full w-full object-cover object-center ${
+            fetchPriority="high"
+            className={`h-full w-full object-cover object-[50%_25%] ${
               cinematicMotion ? 'animate-ken-burns' : ''
             }`}
           />
