@@ -7,14 +7,12 @@ import {
   VolumeX,
   RotateCcw,
   Square,
-  FileText,
-  X,
 } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { useLanguage } from '../context/LanguageContext';
 import { useWelcomeAudio } from '../context/AudioContext';
-import { UI_COPY, WELCOME_SCRIPTS } from '../data/studioContent';
+import { UI_COPY } from '../data/studioContent';
 import {
   STUDIO_INFO,
   buildWhatsAppUrl,
@@ -32,14 +30,9 @@ export function Layout({ children, onReplayIntro }: LayoutProps) {
   const {
     soundEnabled,
     toggleSound,
-    voiceLang,
-    setVoiceLang,
     isSpeaking,
     playWelcomeVoice,
     stopWelcomeVoice,
-    transcriptOpen,
-    setTranscriptOpen,
-    voiceNotice,
   } = useWelcomeAudio();
 
   useEffect(() => {
@@ -63,46 +56,6 @@ export function Layout({ children, onReplayIntro }: LayoutProps) {
       <main className="flex-1">{children}</main>
 
       <Footer onReplayIntro={onReplayIntro} />
-
-      {/* Accessible Live Transcript Panel when toggled */}
-      {transcriptOpen && (
-        <aside
-          aria-live="polite"
-          aria-label="Welcome voice narration transcript"
-          className="fixed bottom-16 md:bottom-24 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm border border-[#D6B77A]/35 bg-[#121212]/95 p-5 shadow-2xl backdrop-blur-md"
-        >
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#D6B77A]/15">
-            <span className="text-xs font-medium tracking-[0.16em] text-[#D6B77A] uppercase">
-              {lang === 'bn' ? 'স্বাগতম ভয়েস বার্তা' : 'Welcome Narration'}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setVoiceLang(voiceLang === 'en' ? 'bn' : 'en')}
-                className="text-[11px] text-[#F8F5EF]/80 hover:text-[#D6B77A] px-2 py-1 border border-[#D6B77A]/25"
-              >
-                {voiceLang === 'en' ? 'Switch to বাংলা' : 'Switch to EN'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setTranscriptOpen(false)}
-                aria-label="Close transcript"
-                className="p-1 text-[#B9B2A5] hover:text-[#F8F5EF]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-          {voiceNotice && (
-            <p className="mt-2.5 text-[11px] text-[#D6B77A]/90">
-              {voiceNotice}
-            </p>
-          )}
-          <p className="mt-3 text-xs leading-relaxed text-[#F8F5EF]/90">
-            {WELCOME_SCRIPTS[voiceLang]}
-          </p>
-        </aside>
-      )}
 
       {/* Desktop Floating Controls: Welcome Voice Controls + WhatsApp Concierge */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5">
@@ -128,7 +81,7 @@ export function Layout({ children, onReplayIntro }: LayoutProps) {
             }
             aria-label={isSpeaking ? t(UI_COPY.stopVoice) : t(UI_COPY.replayVoice)}
             title={isSpeaking ? t(UI_COPY.stopVoice) : t(UI_COPY.replayVoice)}
-            className="inline-flex h-11 items-center gap-2 px-3.5 text-xs text-[#F8F5EF] hover:text-[#D6B77A] transition-colors border-r border-[#D6B77A]/15 whitespace-nowrap"
+            className="inline-flex h-11 items-center gap-2 px-3.5 text-xs text-[#F8F5EF] hover:text-[#D6B77A] transition-colors whitespace-nowrap"
           >
             {isSpeaking ? (
               <>
@@ -141,20 +94,6 @@ export function Layout({ children, onReplayIntro }: LayoutProps) {
                 <span>{lang === 'bn' ? 'ভয়েস' : 'Welcome Voice'}</span>
               </>
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTranscriptOpen(!transcriptOpen)}
-            aria-label="Toggle welcome narration transcript"
-            title={lang === 'bn' ? 'স্বাগতম বার্তা পড়ুন' : 'Read narration transcript'}
-            className={`inline-flex h-11 w-10 items-center justify-center transition-colors ${
-              transcriptOpen
-                ? 'text-[#D6B77A]'
-                : 'text-[#B9B2A5] hover:text-[#D6B77A]'
-            }`}
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 

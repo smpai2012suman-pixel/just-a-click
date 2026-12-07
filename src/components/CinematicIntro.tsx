@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX, ArrowRight, FileText } from 'lucide-react';
-import { UI_COPY, WELCOME_SCRIPTS, Language } from '../data/studioContent';
+import { Volume2, VolumeX, ArrowRight } from 'lucide-react';
+import { UI_COPY, Language } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
 import { useWelcomeAudio } from '../context/AudioContext';
 import { luxuryDoorAudio } from '../utils/doorAudio';
@@ -215,7 +215,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
   } = useWelcomeAudio();
 
   const [phase, setPhase] = useState<DoorPhase>('closed');
-  const [showTranscript, setShowTranscript] = useState(false);
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
 
@@ -230,7 +229,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     if (isOpen) {
       clearScheduledTimers();
       setPhase('closed');
-      setShowTranscript(false);
     }
     return () => {
       clearScheduledTimers();
@@ -264,14 +262,12 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
 
     const selectedLangAtClick: Language = lang;
     if (soundEnabledRef.current) {
-      primeWelcomeVoice();
+      primeWelcomeVoice(selectedLangAtClick);
     }
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    setShowTranscript(false);
 
     if (prefersReducedMotion) {
       setPhase('opening');
@@ -492,32 +488,8 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
           </div>
         </div>
 
-        {/* Bottom Accessible Transcript Alternative */}
-        <div className="px-6 pb-6 text-center">
-          <button
-            type="button"
-            onClick={() => setShowTranscript((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 bg-[#090909]/70 px-3 py-1.5 text-xs text-[#B9B2A5] hover:text-[#D6B77A] transition-colors backdrop-blur-sm"
-            aria-expanded={showTranscript}
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {lang === 'bn'
-                ? showTranscript
-                  ? 'ভয়েস বার্তা লুকান'
-                  : 'স্বাগতম ভয়েস বার্তা পড়ুন'
-                : showTranscript
-                  ? 'Hide Welcome Transcript'
-                  : 'Read Welcome Narration Text'}
-            </span>
-          </button>
-
-          {showTranscript && (
-            <p className="mx-auto mt-2 max-w-2xl border border-[#D6B77A]/25 bg-[#090909]/92 px-4 py-3 text-xs leading-relaxed text-[#F8F5EF]/90 backdrop-blur-md">
-              {WELCOME_SCRIPTS[voiceLang]}
-            </p>
-          )}
-        </div>
+        {/* Bottom Subtle Spacer for Vertical Balance */}
+        <div className="px-6 pb-6 text-center" aria-hidden="true" />
       </div>
     </div>
   );
