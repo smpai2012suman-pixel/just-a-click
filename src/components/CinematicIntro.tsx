@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { Volume2, VolumeX, ArrowRight, FileText } from 'lucide-react';
 import { UI_COPY, WELCOME_SCRIPTS, Language } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
@@ -211,6 +210,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     toggleSound,
     voiceLang,
     setVoiceLang,
+    primeWelcomeVoice,
     playOnceOnEnter,
   } = useWelcomeAudio();
 
@@ -262,6 +262,11 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
   const handleEnterClick = () => {
     if (isTransitioning) return;
 
+    const selectedLangAtClick: Language = lang;
+    if (soundEnabledRef.current) {
+      primeWelcomeVoice();
+    }
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -273,7 +278,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
       if (soundEnabledRef.current) {
         luxuryDoorAudio.play(true);
       }
-      const selectedLangAtClick = voiceLang;
       timersRef.current.push(
         window.setTimeout(() => {
           if (soundEnabledRef.current) {
@@ -303,7 +307,6 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
     }, 720);
 
     // Selected English or Bengali welcome voice starts smoothly after door audio tapers (zero overlap)
-    const selectedLangAtClick = voiceLang;
     const voiceTimer = window.setTimeout(() => {
       if (soundEnabledRef.current) {
         playOnceOnEnter(selectedLangAtClick, { skipChime: true, force: true });
@@ -436,65 +439,32 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
         {/* Center Luxury Medallion Branding with Royal Crest & Prominent ENTER WEBSITE Button */}
         <div className="mx-auto flex max-w-2xl flex-col items-center px-6 text-center">
           <div className="border border-[#D6B77A]/35 bg-[#090909]/88 px-7 py-8 sm:px-14 sm:py-10 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.88)]">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mb-3 flex justify-center drop-shadow-[0_0_20px_rgba(214,183,122,0.3)]"
-            >
+            <div className="mx-auto mb-3 flex justify-center drop-shadow-[0_0_20px_rgba(214,183,122,0.3)]">
               <JacRoyalCrestEmblem size="sm" />
-            </motion.div>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-3 text-[11px] sm:text-xs tracking-[0.28em] text-[#D6B77A] uppercase"
-            >
+            <p className="mb-3 text-[11px] sm:text-xs tracking-[0.28em] text-[#D6B77A] uppercase">
               {t(UI_COPY.campaignBadge)}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ scaleX: 0, opacity: 0 }}
-              animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.2 }}
+            <div
               className="mx-auto mb-4 h-px w-24 bg-[#D6B77A]/70"
               aria-hidden="true"
             />
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14, letterSpacing: '0.26em' }}
-              animate={{ opacity: 1, y: 0, letterSpacing: '0.18em' }}
-              transition={{ duration: 1.05, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif-luxury text-3xl font-medium text-[#F8F5EF] sm:text-5xl md:text-6xl"
-            >
+            <h1 className="font-serif-luxury text-3xl font-medium tracking-[0.18em] text-[#F8F5EF] sm:text-5xl md:text-6xl">
               JUST A CLICK
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.55 }}
-              className="mt-2 text-[11px] tracking-[0.3em] text-[#D6B77A]/90 uppercase sm:text-xs"
-            >
+            <p className="mt-2 text-[11px] tracking-[0.3em] text-[#D6B77A]/90 uppercase sm:text-xs">
               Photography &amp; Wedding Studio
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.78 }}
-              className="mt-5 font-serif-luxury text-lg italic text-[#F8F5EF]/95 sm:text-2xl"
-            >
+            <p className="mt-5 font-serif-luxury text-lg italic text-[#F8F5EF]/95 sm:text-2xl">
               &ldquo;{t(UI_COPY.introTagline)}&rdquo;
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 1.0 }}
-              className="mt-7 flex flex-col items-center gap-3.5"
-            >
+            <div className="mt-7 flex flex-col items-center gap-3.5">
               <button
                 type="button"
                 data-dslr-cta="true"
@@ -518,7 +488,7 @@ export function CinematicIntro({ isOpen, onEnter }: CinematicIntroProps) {
                     ? 'শব্দ বন্ধ আছে — নীরবে স্টুডিওর দরজা খুলবে।'
                     : 'Sound is muted — opening studio doors silently.'}
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
 

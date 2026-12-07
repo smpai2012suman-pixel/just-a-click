@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import {
   OWNER_PORTRAIT_OPTIMIZED_URL,
@@ -43,13 +42,7 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-stretch">
           {/* Authentic Bengali Bridal Portrait Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-5 relative overflow-hidden border border-[#D6B77A]/20 bg-[#171717] min-h-[420px]"
-          >
+          <div className="lg:col-span-5 relative overflow-hidden border border-[#D6B77A]/20 bg-[#171717] min-h-[420px]">
             <ResilientImage
               src={STUDIO_MEDIA.bridalPortrait}
               alt="Smiling Bengali bride in shola mukut and chandan art during sacred Sindoor Daan captured by Just A Click Studio"
@@ -64,7 +57,7 @@ export function AboutSection({ showReadMore = true }: AboutSectionProps) {
                 ? 'শুভ সিঁদুরদান · জাস্ট আ ক্লিক স্টুডিও, কলকাতা'
                 : 'Bengali Bridal Ritual · JUST A CLICK Studio, Kolkata'}
             </p>
-          </motion.div>
+          </div>
 
           {/* Editorial Narrative Column */}
           <div className="lg:col-span-7 flex flex-col justify-center">

@@ -312,12 +312,8 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
               const extraCount = Math.max(0, album.photos.length - 4);
 
               return (
-                <motion.article
+                <article
                   key={album.albumId}
-                  layout
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35 }}
                   className="group flex flex-col border border-[#D6B77A]/20 bg-[#141414] overflow-hidden hover:border-[#D6B77A]/55 transition-colors"
                 >
                   {/* Primary Cover Trigger */}
@@ -432,7 +428,7 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               );
             })}
           </div>
@@ -450,12 +446,8 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
                 lang === 'bn' ? photo.captionBangla : photo.captionEnglish;
 
               return (
-                <motion.article
+                <article
                   key={photo.id}
-                  layout
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35 }}
                   className="mb-5 break-inside-avoid border border-[#D6B77A]/18 bg-[#141414] overflow-hidden group hover:border-[#D6B77A]/50 transition-colors"
                 >
                   <button
@@ -505,7 +497,7 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
                       </p>
                     </div>
                   </button>
-                </motion.article>
+                </article>
               );
             })}
           </div>
@@ -618,11 +610,8 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
                 </button>
               )}
 
-              <motion.div
+              <div
                 key={activePhoto.id}
-                initial={{ opacity: 0, scale: 0.985 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.24 }}
                 className="relative flex max-h-[60vh] sm:max-h-[64vh] max-w-5xl items-center justify-center overflow-hidden border border-[#D6B77A]/35 bg-[#0F0F0F] shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
               >
                 <ResilientImage
@@ -639,7 +628,7 @@ export function PortfolioGallery({ showHeader = true }: PortfolioGalleryProps) {
                   loading="eager"
                   className="max-h-[60vh] sm:max-h-[64vh] w-auto max-w-full object-contain"
                 />
-              </motion.div>
+              </div>
 
               {(activeAlbum.photos.length > 1 || nextAlbum) && (
                 <button

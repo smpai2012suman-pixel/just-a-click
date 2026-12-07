@@ -9,7 +9,7 @@ export interface BilingualText {
 
 export const WELCOME_SCRIPTS: BilingualText = {
   en: 'Welcome to Just A Click Photography and Wedding Studio. We capture your most beautiful moments and turn them into timeless memories. Our 2027 wedding bookings are now open. Explore our world of photography.',
-  bn: 'স্বাগতম Just A Click Photography and Wedding Studio-তে। জীবনের প্রতিটি বিশেষ মুহূর্তকে আমরা ক্যামেরায় ধরে রাখি সুন্দর স্মৃতি হিসেবে। ২০২৭ সালের বিয়ের ফটোগ্রাফির বুকিং শুরু হয়েছে। আজই যোগাযোগ করুন।',
+  bn: 'জাস্ট আ ক্লিক ফটোগ্রাফি অ্যান্ড ওয়েডিং স্টুডিও-তে আপনাকে স্বাগতম। জীবনের প্রতিটি বিশেষ মুহূর্তকে আমরা ক্যামেরায় ধরে রাখি চিরকালীন সুন্দর স্মৃতি হিসেবে। ২০২৭ সালের বিয়ের ফটোগ্রাফির প্রি-বুকিং শুরু হয়েছে। আজই আমাদের সাথে যোগাযোগ করুন।',
 };
 
 export interface NavItem {

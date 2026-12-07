@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Check, MessageCircle } from 'lucide-react';
 import { PACKAGES_LIST, UI_COPY } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
@@ -29,13 +28,9 @@ export function PackagesShowcase({ showHeader = true }: PackagesShowcaseProps) {
         )}
 
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3 items-stretch">
-          {PACKAGES_LIST.map((pkg, index) => (
-            <motion.article
+          {PACKAGES_LIST.map((pkg) => (
+            <article
               key={pkg.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
               className={`flex flex-col justify-between p-7 sm:p-9 border transition-colors ${
                 pkg.featured
                   ? 'border-[#D6B77A]/60 bg-[#151310]'
@@ -98,7 +93,7 @@ export function PackagesShowcase({ showHeader = true }: PackagesShowcaseProps) {
                   <span>{t(UI_COPY.getPackageDetails)}</span>
                 </a>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import {
   MessageCircle,
   ArrowRight,
@@ -78,54 +77,29 @@ export function HomePage() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="max-w-3xl">
             {/* Unboxed Campaign Kicker (Zero-Pill Discipline) */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="flex items-center gap-3 mb-6"
-            >
+            <div className="flex items-center gap-3 mb-6">
               <span className="h-px w-10 bg-[#D6B77A]" aria-hidden="true" />
               <span className="text-xs font-semibold tracking-[0.26em] text-[#D6B77A] uppercase">
                 {t(UI_COPY.campaignBadge)}
               </span>
-            </motion.div>
+            </div>
 
             {/* Hero Display Heading */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif-luxury text-4xl font-medium leading-[1.12] text-[#F8F5EF] sm:text-6xl lg:text-[4.25rem]"
-            >
+            <h1 className="font-serif-luxury text-4xl font-medium leading-[1.12] text-[#F8F5EF] sm:text-6xl lg:text-[4.25rem]">
               {t(UI_COPY.heroHeading)}
-            </motion.h1>
+            </h1>
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.22 }}
-              className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#F8F5EF]/85"
-            >
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#F8F5EF]/85">
               {t(UI_COPY.heroSubtitle)}
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-2 font-serif-luxury text-sm sm:text-base italic text-[#D6B77A]/95"
-            >
+            <p className="mt-2 font-serif-luxury text-sm sm:text-base italic text-[#D6B77A]/95">
               {t(UI_COPY.brandTaglineMain)}
-            </motion.p>
+            </p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.38 }}
-              className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4"
-            >
+            <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
               <a
                 href={buildWhatsAppUrl(WHATSAPP_MESSAGES.booking2027)}
                 target="_blank"
@@ -148,15 +122,10 @@ export function HomePage() {
                   aria-hidden="true"
                 />
               </Link>
-            </motion.div>
+            </div>
 
             {/* Subtle Studio Controls Row: Welcome Voice Replay + Motion Backdrop Mode */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.55 }}
-              className="mt-12 pt-6 border-t border-[#F8F5EF]/15 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#B9B2A5]"
-            >
+            <div className="mt-12 pt-6 border-t border-[#F8F5EF]/15 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#B9B2A5]">
               <button
                 type="button"
                 onClick={() =>
@@ -215,7 +184,7 @@ export function HomePage() {
                       : 'Still Image Mode'}
                 </span>
               </button>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

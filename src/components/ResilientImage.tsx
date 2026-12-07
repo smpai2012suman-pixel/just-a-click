@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Camera } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -11,34 +11,60 @@ interface ResilientImageProps {
   fetchPriority?: 'high' | 'low' | 'auto';
 }
 
+/**
+ * If a Cloudinary transformed URL fails for any reason, derive the direct
+ * untransformed Cloudinary URL automatically as a safety fallback.
+ */
+function deriveCloudinaryOriginal(url: string): string | null {
+  if (!url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return null;
+  }
+  const match = url.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:[^/]+\/)(v\d+\/.+)$/);
+  if (!match) return null;
+  return `${match[1]}${match[2]}`;
+}
+
 export function ResilientImage({
   src,
   fallbackSrc,
   alt,
   className = '',
   fallbackTitle,
-  loading = 'lazy',
+  loading = 'eager',
   fetchPriority,
 }: ResilientImageProps) {
-  const [currentSrc, setCurrentSrc] = useState(src);
-  const [loaded, setLoaded] = useState(false);
+  const candidates = useMemo(() => {
+    const list: string[] = [];
+    if (src) list.push(src);
+    if (fallbackSrc && !list.includes(fallbackSrc)) {
+      list.push(fallbackSrc);
+    }
+    const derived = deriveCloudinaryOriginal(src);
+    if (derived && !list.includes(derived)) {
+      list.push(derived);
+    }
+    return list;
+  }, [src, fallbackSrc]);
+
+  const [candidateIndex, setCandidateIndex] = useState(0);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    setCurrentSrc(src);
-    setLoaded(false);
+    setCandidateIndex(0);
     setFailed(false);
-  }, [src]);
+  }, [src, fallbackSrc]);
+
+  const activeSrc = candidates[candidateIndex] || src;
 
   const handleError = () => {
-    if (fallbackSrc && currentSrc !== fallbackSrc) {
-      setCurrentSrc(fallbackSrc);
+    if (candidateIndex + 1 < candidates.length) {
+      setCandidateIndex((prev) => prev + 1);
       return;
     }
     setFailed(true);
   };
 
-  if (failed) {
+  if (failed || !activeSrc) {
     return (
       <div
         role="img"
@@ -54,26 +80,14 @@ export function ResilientImage({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#161411] via-[#111111] to-[#0D0D0D]"
-        />
-      )}
-      <img
-        src={currentSrc}
-        alt={alt}
-        loading={loading}
-        fetchPriority={fetchPriority}
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onLoad={() => setLoaded(true)}
-        onError={handleError}
-        className={`${className} transition-opacity duration-500 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-    </div>
+    <img
+      src={activeSrc}
+      alt={alt}
+      loading={loading}
+      fetchPriority={fetchPriority}
+      decoding="async"
+      onError={handleError}
+      className={`bg-[#111111] ${className}`}
+    />
   );
 }

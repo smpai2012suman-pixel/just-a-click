@@ -27,12 +27,12 @@ export function CinematicCameraLoader() {
   });
 
   useEffect(() => {
-    if (phase === 'done') return;
+    if (phase !== 'loading') return;
 
     let cancelled = false;
     const startTime = performance.now();
-    const minBeatMs = 760;
-    const maxWaitMs = 1500;
+    const minBeatMs = 680;
+    const maxWaitMs = 1350;
 
     let exitTimer: number | undefined;
     let doneTimer: number | undefined;
@@ -56,7 +56,7 @@ export function CinematicCameraLoader() {
             // Ignore storage restrictions
           }
           setPhase('done');
-        }, 360);
+        }, 320);
       }, remaining);
     };
 
@@ -76,7 +76,6 @@ export function CinematicCameraLoader() {
 
     const heroPreload = new Promise<void>((resolve) => {
       const img = new Image();
-      img.referrerPolicy = 'no-referrer';
       img.onload = () => resolve();
       img.onerror = () => resolve();
       img.src = STUDIO_MEDIA.heroWedding;
@@ -91,7 +90,9 @@ export function CinematicCameraLoader() {
       if (exitTimer) window.clearTimeout(exitTimer);
       if (doneTimer) window.clearTimeout(doneTimer);
     };
-  }, [phase]);
+    // Run once on initial mount so transitioning phase to 'exiting' never clears doneTimer
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (phase === 'done') return null;
 

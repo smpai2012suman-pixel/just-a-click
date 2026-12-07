@@ -1,5 +1,3 @@
-import { motion } from 'motion/react';
-
 interface SectionHeaderProps {
   kicker: string;
   heading: string;
@@ -16,13 +14,7 @@ export function SectionHeader({
   const centered = align === 'center';
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}
-    >
+    <div className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
       <div
         className={`flex items-center gap-3 mb-4 ${
           centered ? 'justify-center' : ''
@@ -48,6 +40,6 @@ export function SectionHeader({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }

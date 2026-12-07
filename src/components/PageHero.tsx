@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ResilientImage } from './ResilientImage';
 
 interface PageHeroProps {
@@ -32,12 +31,7 @@ export function PageHero({
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl"
-        >
+        <div className="max-w-3xl">
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-[#D6B77A]" aria-hidden="true" />
             <span className="text-xs font-medium tracking-[0.24em] text-[#D6B77A] uppercase">
@@ -52,7 +46,7 @@ export function PageHero({
           <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#B9B2A5]">
             {subtitle}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

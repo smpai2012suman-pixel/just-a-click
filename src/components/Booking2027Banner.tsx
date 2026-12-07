@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { MessageCircle, Calendar } from 'lucide-react';
 import { STUDIO_MEDIA } from '../data/media';
 import { UI_COPY } from '../data/studioContent';
@@ -32,12 +31,7 @@ export function Booking2027Banner() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div>
           <div className="inline-flex items-center justify-center gap-3 mb-5">
             <span className="h-px w-8 bg-[#D6B77A]" aria-hidden="true" />
             <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.24em] text-[#D6B77A] uppercase">
@@ -75,7 +69,7 @@ export function Booking2027Banner() {
               {t(UI_COPY.booking2027Note)}
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
