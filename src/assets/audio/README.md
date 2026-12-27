@@ -2,11 +2,11 @@
 
 Place optional recorded or licensed studio audio files in this folder:
 
-## 1. Welcome Voice Narration (Optional)
-- `welcome-en.mp3` — Natural Indian English studio welcome narration
-- `welcome-bn.mp3` — Natural Bengali studio welcome narration
+## 1. Welcome Voice Narration (Cloudinary Hosted)
+- **English (Male):** `https://res.cloudinary.com/oze8bmch/video/upload/v1798375454/srojit_male_voice.mp3`
+- **Bengali (Female):** `https://res.cloudinary.com/oze8bmch/video/upload/v1798375454/susmita_female_voice.mp3`
 
-By default, the website uses a working Web Speech API narration engine with Indian English (`en-IN`) and Bengali (`bn-IN`) voice selection, accessible live transcripts, and subtle Web Audio studio harmonics.
+Managed centrally via `WELCOME_VOICE_URLS` in `src/context/AudioContext.tsx`.
 
 ## 2. DSLR Mechanical Shutter Sound (Optional)
 - `dslr-shutter.mp3` — Short (~120–250ms), licensed professional DSLR shutter click audio file (MP3, 44.1kHz/48kHz, normalized to -6dB).

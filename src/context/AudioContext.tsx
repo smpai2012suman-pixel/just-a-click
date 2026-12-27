@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Language, WELCOME_SCRIPTS } from '../data/studioContent';
+import { Language } from '../data/studioContent';
 import { useLanguage } from './LanguageContext';
 
 interface AudioContextValue {
@@ -33,9 +33,13 @@ interface AudioContextValue {
 const SOUND_SESSION_KEY = 'jac_sound_enabled';
 const VoiceAudioContext = createContext<AudioContextValue | undefined>(undefined);
 
+export const WELCOME_VOICE_URLS: Record<Language, string> = {
+  en: 'https://res.cloudinary.com/oze8bmch/video/upload/v1798375454/srojit_male_voice.mp3',
+  bn: 'https://res.cloudinary.com/oze8bmch/video/upload/v1798375454/susmita_female_voice.mp3',
+};
+
 function getVoiceAudioUrl(targetLang: Language): string {
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-  return `${base}/audio/welcome-${targetLang}.mp3`;
+  return WELCOME_VOICE_URLS[targetLang];
 }
 
 function playSoftOpeningChime() {
@@ -74,33 +78,6 @@ function playSoftOpeningChime() {
   }
 }
 
-function selectSpeechFallbackVoice(
-  voices: SpeechSynthesisVoice[],
-  targetLang: Language
-): SpeechSynthesisVoice | null {
-  if (!voices.length) return null;
-
-  if (targetLang === 'bn') {
-    return (
-      voices.find((v) => v.lang.toLowerCase() === 'bn-in') ||
-      voices.find((v) => v.lang.toLowerCase() === 'bn-bd') ||
-      voices.find((v) => v.lang.toLowerCase().startsWith('bn')) ||
-      voices.find((v) => {
-        const n = v.name.toLowerCase();
-        return n.includes('bengali') || n.includes('bangla') || n.includes('বাংলা');
-      }) ||
-      null
-    );
-  }
-
-  return (
-    voices.find((v) => v.lang.toLowerCase() === 'en-in') ||
-    voices.find((v) => v.lang.toLowerCase().startsWith('en')) ||
-    voices[0] ||
-    null
-  );
-}
-
 export function AudioProvider({ children }: { children: React.ReactNode }) {
   const { lang, setLang } = useLanguage();
 
@@ -118,11 +95,9 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const activePlaybackRef = useRef<boolean>(false);
   const playbackTokenRef = useRef<number>(0);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const speechSupported =
-    typeof window !== 'undefined' &&
-    (typeof Audio !== 'undefined' || 'speechSynthesis' in window);
+    typeof window !== 'undefined' && typeof Audio !== 'undefined';
 
   // Lazily create a single reusable HTMLAudioElement so gesture-unlock persists across timers
   const getAudioElement = useCallback((): HTMLAudioElement | null => {
@@ -143,7 +118,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     const el = getAudioElement();
     if (!el || activePlaybackRef.current) return;
     const nextUrl = getVoiceAudioUrl(lang);
-    if (!el.src.endsWith(nextUrl)) {
+    if (el.src !== nextUrl) {
       el.src = nextUrl;
       el.load();
     }
@@ -168,19 +143,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         el.onerror = null;
         el.onplaying = null;
         el.pause();
-        el.currentTime = 0;
+        if (el.readyState > 0) {
+          el.currentTime = 0;
+        }
         el.muted = false;
       } catch {
         // Ignore media reset errors
-      }
-    }
-
-    utteranceRef.current = null;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore cancel errors
       }
     }
 
@@ -206,10 +174,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       if (!el) return;
       const chosenLang = targetLang ?? lang;
       const targetUrl = getVoiceAudioUrl(chosenLang);
+      const primeToken = playbackTokenRef.current;
 
       try {
-        if (!el.src.endsWith(targetUrl)) {
+        if (el.src !== targetUrl) {
           el.src = targetUrl;
+          el.load();
         }
         el.muted = true;
         el.volume = 1.0;
@@ -220,14 +190,21 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise
             .then(() => {
-              if (!activePlaybackRef.current) {
+              if (
+                primeToken === playbackTokenRef.current &&
+                !activePlaybackRef.current
+              ) {
                 el.pause();
-                el.currentTime = 0;
+                if (el.readyState > 0) {
+                  el.currentTime = 0;
+                }
                 el.muted = false;
               }
             })
             .catch(() => {
-              el.muted = false;
+              if (primeToken === playbackTokenRef.current) {
+                el.muted = false;
+              }
             });
         }
       } catch {
@@ -257,57 +234,6 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     });
   }, [stopWelcomeVoice]);
 
-  const speakWithWebSpeechFallback = useCallback(
-    (chosenLang: Language, token: number) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        setIsSpeaking(false);
-        activePlaybackRef.current = false;
-        return;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const voices = window.speechSynthesis.getVoices();
-        const matched = selectSpeechFallbackVoice(voices, chosenLang);
-        const utterance = new SpeechSynthesisUtterance(WELCOME_SCRIPTS[chosenLang]);
-        utteranceRef.current = utterance;
-
-        if (matched) {
-          utterance.voice = matched;
-          utterance.lang = matched.lang;
-        } else {
-          utterance.lang = chosenLang === 'bn' ? 'bn-IN' : 'en-IN';
-        }
-        utterance.rate = 0.94;
-        utterance.pitch = 1.0;
-        utterance.volume = 1.0;
-
-        utterance.onstart = () => {
-          if (token !== playbackTokenRef.current) return;
-          setIsSpeaking(true);
-        };
-        utterance.onend = () => {
-          if (token !== playbackTokenRef.current) return;
-          activePlaybackRef.current = false;
-          utteranceRef.current = null;
-          setIsSpeaking(false);
-        };
-        utterance.onerror = () => {
-          if (token !== playbackTokenRef.current) return;
-          activePlaybackRef.current = false;
-          utteranceRef.current = null;
-          setIsSpeaking(false);
-        };
-
-        setIsSpeaking(true);
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        activePlaybackRef.current = false;
-        setIsSpeaking(false);
-      }
-    },
-    []
-  );
-
   const playWelcomeVoice = useCallback(
     (overrideLang?: Language, options?: { skipChime?: boolean }) => {
       const chosenLang: Language = overrideLang ?? voiceLang;
@@ -324,15 +250,17 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
       const el = getAudioElement();
       if (!el) {
-        speakWithWebSpeechFallback(chosenLang, token);
+        activePlaybackRef.current = false;
+        setIsSpeaking(false);
         return;
       }
 
       const targetUrl = getVoiceAudioUrl(chosenLang);
 
       try {
-        if (!el.src.endsWith(targetUrl)) {
+        if (el.src !== targetUrl) {
           el.src = targetUrl;
+          el.load();
         }
         el.muted = false;
         el.volume = 1.0;
@@ -353,22 +281,26 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
         el.onerror = () => {
           if (token !== playbackTokenRef.current) return;
-          speakWithWebSpeechFallback(chosenLang, token);
+          activePlaybackRef.current = false;
+          setIsSpeaking(false);
         };
 
         setIsSpeaking(true);
         const playPromise = el.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
+            // Gracefully handle browser autoplay policies without console errors
             if (token !== playbackTokenRef.current) return;
-            speakWithWebSpeechFallback(chosenLang, token);
+            activePlaybackRef.current = false;
+            setIsSpeaking(false);
           });
         }
       } catch {
-        speakWithWebSpeechFallback(chosenLang, token);
+        activePlaybackRef.current = false;
+        setIsSpeaking(false);
       }
     },
-    [getAudioElement, speakWithWebSpeechFallback, stopWelcomeVoice, voiceLang]
+    [getAudioElement, stopWelcomeVoice, voiceLang]
   );
 
   const playOnceOnEnter = useCallback(
