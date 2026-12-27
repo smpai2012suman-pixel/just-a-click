@@ -16,6 +16,7 @@ import {
   buildWhatsAppUrl,
   WHATSAPP_MESSAGES,
 } from '../utils/whatsapp';
+import { STUDIO_LOGO_URL } from '../data/media';
 import { QrCodeCard } from './QrCodeCard';
 
 interface FooterProps {
@@ -33,16 +34,27 @@ export function Footer({ onReplayIntro }: FooterProps) {
           <div className="lg:col-span-4">
             <Link
               to="/"
-              className="font-serif-luxury text-2xl font-medium tracking-[0.18em] text-[#F8F5EF]"
+              className="inline-flex items-center gap-4 group"
             >
-              JUST A CLICK
+              <span className="inline-flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#D6B77A]/50 bg-[#FAF9F6] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors group-hover:border-[#D6B77A]">
+                <img
+                  src={STUDIO_LOGO_URL}
+                  alt="Just A Click Photography & Wedding Studio logo"
+                  className="h-full w-full object-contain scale-[1.45]"
+                />
+              </span>
+              <div>
+                <span className="block font-serif-luxury text-2xl font-medium tracking-[0.18em] text-[#F8F5EF] group-hover:text-[#D6B77A] transition-colors">
+                  JUST A CLICK
+                </span>
+                <span className="mt-1.5 block text-xs tracking-[0.2em] text-[#D6B77A] uppercase">
+                  {lang === 'bn'
+                    ? STUDIO_INFO.brandFullBn
+                    : 'Photography & Wedding Studio'}
+                </span>
+              </div>
             </Link>
-            <p className="mt-2 text-xs tracking-[0.22em] text-[#D6B77A] uppercase">
-              {lang === 'bn'
-                ? STUDIO_INFO.brandFullBn
-                : 'Photography & Wedding Studio'}
-            </p>
-            <p className="mt-2 text-xs text-[#B9B2A5]">
+            <p className="mt-4 text-xs text-[#B9B2A5]">
               {lang === 'bn'
                 ? `স্বত্বাধিকারী: ${STUDIO_INFO.ownerNameBn}`
                 : `Owner: ${STUDIO_INFO.ownerNameEn}`}

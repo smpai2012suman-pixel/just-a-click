@@ -6,6 +6,9 @@
  * Reversible mapping is preserved in LEGACY_AI_MEDIA_MAPPING below.
  */
 
+export const STUDIO_LOGO_URL =
+  'https://res.cloudinary.com/oze8bmch/image/upload/v1798355090/a4d8dd08-2c47-48f8-ad99-f8df4ba3e55a.jpg';
+
 export const OWNER_PORTRAIT_URL =
   'https://res.cloudinary.com/oze8bmch/image/upload/v1796627690/02075cd0-c461-4704-8e82-58e8a6402f9c.jpg';
 

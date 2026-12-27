@@ -5,7 +5,7 @@ import { NAV_ITEMS, UI_COPY } from '../data/studioContent';
 import { useLanguage } from '../context/LanguageContext';
 import { useWelcomeAudio } from '../context/AudioContext';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp';
-import { PhotographerMascot } from './PhotographerMascot';
+import { STUDIO_LOGO_URL } from '../data/media';
 
 export function Navbar() {
   const { lang, setLang, t } = useLanguage();
@@ -56,12 +56,18 @@ export function Navbar() {
       </div>
 
       <div className="relative z-10 mx-auto flex h-14 md:h-20 max-w-7xl items-center justify-between gap-3 lg:gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Photographer Mascot + Single-line Brand Wordmark */}
+        {/* Zone 1: Official Studio Logo + Single-line Brand Wordmark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 font-serif-luxury text-base sm:text-xl font-medium tracking-[0.16em] sm:tracking-[0.18em] text-[#F8F5EF] hover:text-[#D6B77A] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 sm:gap-3 font-serif-luxury text-base sm:text-xl font-medium tracking-[0.16em] sm:tracking-[0.18em] text-[#F8F5EF] hover:text-[#D6B77A] transition-colors whitespace-nowrap shrink-0"
         >
-          <PhotographerMascot />
+          <span className="inline-flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D6B77A]/60 bg-[#FAF9F6] shadow-[0_2px_12px_rgba(214,183,122,0.22)]">
+            <img
+              src={STUDIO_LOGO_URL}
+              alt="Just A Click Photography & Wedding Studio logo"
+              className="h-full w-full object-contain scale-[1.45]"
+            />
+          </span>
           <span>JUST A CLICK</span>
         </Link>
 
